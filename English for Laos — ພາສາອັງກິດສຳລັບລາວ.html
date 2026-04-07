@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<!-- saved from url=(0054)file:///C:/Users/boula/Downloads/laos_english_app.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English for Laos — ພາສາອັງກິດສຳລັບລາວ</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Sarabun:wght@300;400;500;600;700&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --primary:#1B6CA8;
+  --primary-light:#2589D0;
+  --primary-dark:#0F4C7A;
+  --gold:#F5A623;
+  --gold-light:#FFD07A;
+  --green:#27AE60;
+  --red:#E74C3C;
+  --purple:#8E44AD;
+  --teal:#16A085;
+  --bg:#F0F6FF;
+  --card:#FFFFFF;
+  --text:#1A2B3C;
+  --text-muted:#5A7A9A;
+  --border:#D0E4F5;
+  --lao-blue:#003F87;
+  --lao-red:#CE1126;
+}
+
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+
+/* SCREENS */
+.screen{display:none;min-height:100vh;}
+.screen.active{display:block;}
+
+/* =================== HOME SCREEN =================== */
+#homeScreen{background:linear-gradient(160deg,#0F4C7A 0%,#1B6CA8 40%,#2589D0 100%);position:relative;overflow:hidden;}
+#homeScreen::before{content:'';position:absolute;top:-100px;right:-100px;width:400px;height:400px;border-radius:50%;background:rgba(255,255,255,0.05);}
+#homeScreen::after{content:'';position:absolute;bottom:-80px;left:-80px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,0.04);}
+
+.home-inner{max-width:600px;margin:0 auto;padding:48px 24px;position:relative;z-index:1;}
+
+.flag-strip{display:flex;gap:0;height:8px;border-radius:4px;overflow:hidden;margin-bottom:32px;}
+.flag-red{flex:1;background:#CE1126;}
+.flag-blue{flex:2;background:#003F87;}
+.flag-red2{flex:1;background:#CE1126;}
+
+.home-logo{text-align:center;margin-bottom:40px;}
+.home-logo .icon{font-size:4rem;margin-bottom:12px;display:block;}
+.home-logo h1{font-size:2.2rem;font-weight:900;color:#FFFFFF;line-height:1.1;}
+.home-logo .lao-title{font-family:'Sarabun',sans-serif;font-size:1.3rem;color:rgba(255,255,255,0.8);margin-top:8px;}
+.home-logo .subtitle{font-size:0.9rem;color:rgba(255,255,255,0.6);margin-top:6px;}
+
+.mode-cards{display:flex;flex-direction:column;gap:16px;}
+.mode-card{background:rgba(255,255,255,0.12);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.2);border-radius:20px;padding:24px;cursor:pointer;transition:all 0.3s;display:flex;align-items:center;gap:20px;}
+.mode-card:hover{background:rgba(255,255,255,0.2);transform:translateY(-2px);box-shadow:0 12px 32px rgba(0,0,0,0.2);}
+.mode-icon{width:64px;height:64px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:2rem;flex-shrink:0;}
+.mode-icon.teacher{background:linear-gradient(135deg,#F5A623,#FF6B35);}
+.mode-icon.student{background:linear-gradient(135deg,#27AE60,#2ECC71);}
+.mode-icon.tracker{background:linear-gradient(135deg,#8E44AD,#9B59B6);}
+.mode-info h2{font-size:1.3rem;font-weight:800;color:#FFFFFF;}
+.mode-info .lao{font-family:'Sarabun',sans-serif;font-size:1rem;color:rgba(255,255,255,0.75);margin-top:2px;}
+.mode-info p{font-size:0.82rem;color:rgba(255,255,255,0.6);margin-top:4px;line-height:1.4;}
+
+.version-tag{text-align:center;margin-top:32px;font-size:0.75rem;color:rgba(255,255,255,0.4);}
+
+/* =================== SHARED COMPONENTS =================== */
+.app-header{background:var(--primary);color:white;padding:16px 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,0.15);}
+.back-btn{background:rgba(255,255,255,0.15);border:none;color:white;width:38px;height:38px;border-radius:10px;cursor:pointer;font-size:1.1rem;display:flex;align-items:center;justify-content:center;transition:background 0.2s;flex-shrink:0;}
+.back-btn:hover{background:rgba(255,255,255,0.25);}
+.header-title{flex:1;}
+.header-title h2{font-size:1.1rem;font-weight:800;}
+.header-title .lao-sub{font-family:'Sarabun',sans-serif;font-size:0.8rem;opacity:0.75;}
+
+.content-area{max-width:720px;margin:0 auto;padding:24px 16px 60px;}
+
+/* LEVEL GRID */
+.level-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px;}
+.level-btn{background:var(--card);border:2px solid var(--border);border-radius:16px;padding:16px 8px;cursor:pointer;transition:all 0.2s;text-align:center;}
+.level-btn:hover{border-color:var(--primary);transform:translateY(-2px);box-shadow:0 6px 20px rgba(27,108,168,0.15);}
+.level-btn.active{border-color:var(--primary);background:var(--primary);color:white;}
+.level-btn .lv-num{font-size:1.6rem;font-weight:900;line-height:1;}
+.level-btn .lv-label{font-size:0.7rem;font-weight:600;opacity:0.75;margin-top:3px;}
+.level-btn .lv-age{font-size:0.65rem;opacity:0.6;margin-top:1px;}
+
+/* TOPIC LIST */
+.topic-list{display:flex;flex-direction:column;gap:10px;}
+.topic-btn{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 18px;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:14px;}
+.topic-btn:hover{border-color:var(--primary);box-shadow:0 4px 16px rgba(27,108,168,0.1);}
+.topic-emoji{font-size:1.8rem;width:44px;text-align:center;}
+.topic-info .t-name{font-weight:700;font-size:0.95rem;}
+.topic-info .t-lao{font-family:'Sarabun',sans-serif;font-size:0.85rem;color:var(--text-muted);margin-top:2px;}
+.topic-arrow{margin-left:auto;color:var(--text-muted);font-size:1.1rem;}
+
+/* LESSON PLAN */
+.lesson-card{background:var(--card);border-radius:16px;padding:20px;margin-bottom:16px;border:1px solid var(--border);}
+.lesson-section-title{font-size:0.68rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--primary);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.lesson-section-title .dot{width:8px;height:8px;border-radius:50%;background:var(--primary);}
+.lesson-text{font-size:0.9rem;line-height:1.7;color:var(--text);}
+.lao-text{font-family:'Sarabun',sans-serif;font-size:0.88rem;color:var(--lao-blue);background:#EEF4FF;border-radius:8px;padding:8px 12px;margin-top:8px;line-height:1.6;}
+
+.vocab-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;}
+.vocab-card{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;}
+.vocab-english{font-weight:700;font-size:0.9rem;color:var(--primary);}
+.vocab-lao{font-family:'Sarabun',sans-serif;font-size:0.88rem;color:var(--lao-blue);margin-top:2px;}
+.vocab-def{font-size:0.75rem;color:var(--text-muted);margin-top:2px;}
+
+.timeline{display:flex;flex-direction:column;gap:0;}
+.tl-item{display:flex;gap:14px;position:relative;}
+.tl-item::before{content:'';position:absolute;left:15px;top:32px;bottom:-4px;width:2px;background:var(--border);}
+.tl-item:last-child::before{display:none;}
+.tl-dot{width:30px;height:30px;min-width:30px;background:var(--primary);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.72rem;font-weight:800;color:white;margin-top:2px;}
+.tl-body{padding-bottom:20px;flex:1;}
+.tl-title{font-weight:700;font-size:0.88rem;}
+.tl-time{font-size:0.72rem;color:var(--gold);font-weight:600;margin-bottom:2px;}
+.tl-desc{font-size:0.82rem;color:var(--text-muted);line-height:1.5;}
+
+.script-box{background:#F8FBFF;border:1px solid var(--border);border-left:4px solid var(--primary);border-radius:0 10px 10px 0;padding:12px 16px;margin-top:10px;}
+.script-label{font-size:0.65rem;font-weight:700;letter-spacing:1.5px;color:var(--primary);margin-bottom:6px;}
+.script-text{font-size:0.85rem;line-height:1.7;white-space:pre-wrap;}
+
+.example-row{padding:8px 12px;background:#F0F6FF;border-radius:8px;font-size:0.85rem;margin-bottom:6px;}
+.prompt-row{display:flex;gap:10px;margin-bottom:8px;align-items:flex-start;}
+.prompt-num{color:var(--gold);font-weight:800;min-width:18px;}
+.prompt-text{font-size:0.88rem;line-height:1.5;}
+
+.tip-box{background:#FFF8EC;border:1px solid #FFD07A;border-radius:10px;padding:12px 16px;margin-top:10px;}
+.tip-label{font-size:0.65rem;font-weight:700;letter-spacing:1.5px;color:var(--gold);margin-bottom:4px;}
+.tip-text{font-size:0.82rem;color:#7A5500;line-height:1.5;}
+
+.hw-box{background:#F0FFF6;border:1px solid #A8E6C0;border-radius:10px;padding:14px 16px;}
+.notes-box{background:#FFF0F6;border:1px solid #FFB3D1;border-radius:10px;padding:14px 16px;}
+
+.print-btn{width:100%;padding:14px;background:var(--primary);color:white;border:none;border-radius:12px;font-family:'Nunito',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;margin-top:8px;transition:all 0.2s;}
+.print-btn:hover{background:var(--primary-dark);}
+
+/* =================== STUDENT MODE =================== */
+.flashcard-area{perspective:1000px;margin-bottom:24px;}
+.flashcard{width:100%;min-height:200px;background:var(--card);border-radius:20px;border:2px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 24px;text-align:center;cursor:pointer;transition:all 0.3s;position:relative;box-shadow:0 4px 20px rgba(0,0,0,0.08);}
+.flashcard:hover{box-shadow:0 8px 32px rgba(27,108,168,0.15);}
+.flashcard .fc-hint{font-size:0.75rem;color:var(--text-muted);margin-bottom:12px;}
+.flashcard .fc-word{font-size:2.2rem;font-weight:900;color:var(--primary);margin-bottom:8px;}
+.flashcard .fc-lao{font-family:'Sarabun',sans-serif;font-size:1.4rem;color:var(--lao-blue);}
+.flashcard .fc-tap{font-size:0.75rem;color:var(--text-muted);margin-top:16px;opacity:0.6;}
+.flashcard.revealed{background:linear-gradient(135deg,var(--primary),var(--primary-light));border-color:var(--primary);}
+.flashcard.revealed .fc-word{color:white;}
+.flashcard.revealed .fc-lao{color:rgba(255,255,255,0.85);}
+.flashcard.revealed .fc-tap{color:rgba(255,255,255,0.6);}
+.flashcard.revealed .fc-hint{color:rgba(255,255,255,0.7);}
+
+.fc-controls{display:flex;gap:10px;margin-bottom:20px;}
+.fc-btn{flex:1;padding:12px;border:none;border-radius:12px;font-family:'Nunito',sans-serif;font-size:0.88rem;font-weight:700;cursor:pointer;transition:all 0.2s;}
+.fc-btn.prev{background:#EEF4FF;color:var(--primary);}
+.fc-btn.next{background:var(--primary);color:white;}
+.fc-btn:hover{opacity:0.85;}
+
+.fc-progress{text-align:center;font-size:0.82rem;color:var(--text-muted);margin-bottom:16px;}
+.fc-progress span{font-weight:700;color:var(--primary);}
+
+.exercise-card{background:var(--card);border-radius:16px;padding:20px;margin-bottom:16px;border:1px solid var(--border);}
+.exercise-q{font-size:1rem;font-weight:700;margin-bottom:14px;}
+.exercise-lao{font-family:'Sarabun',sans-serif;font-size:0.9rem;color:var(--lao-blue);margin-bottom:14px;}
+.answer-options{display:flex;flex-direction:column;gap:8px;}
+.answer-opt{padding:12px 16px;background:var(--bg);border:2px solid var(--border);border-radius:10px;cursor:pointer;font-size:0.9rem;font-weight:600;transition:all 0.2s;text-align:left;}
+.answer-opt:hover{border-color:var(--primary);background:#EEF4FF;}
+.answer-opt.correct{background:#E8F8F0;border-color:var(--green);color:var(--green);}
+.answer-opt.wrong{background:#FEE8E8;border-color:var(--red);color:var(--red);}
+
+.stars-row{display:flex;gap:4px;justify-content:center;margin:16px 0;}
+.star{font-size:1.8rem;opacity:0.3;transition:all 0.3s;}
+.star.earned{opacity:1;}
+
+/* =================== PROGRESS TRACKER =================== */
+.tracker-header{background:var(--card);border-radius:16px;padding:20px;margin-bottom:16px;border:1px solid var(--border);}
+.add-student-btn{width:100%;padding:14px;background:linear-gradient(135deg,var(--purple),#9B59B6);color:white;border:none;border-radius:12px;font-family:'Nunito',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;margin-bottom:16px;transition:all 0.2s;}
+.add-student-btn:hover{opacity:0.9;}
+
+.student-card{background:var(--card);border-radius:16px;padding:18px;margin-bottom:12px;border:1px solid var(--border);cursor:pointer;transition:all 0.2s;}
+.student-card:hover{border-color:var(--purple);box-shadow:0 4px 16px rgba(142,68,173,0.12);}
+.student-name{font-size:1.1rem;font-weight:800;}
+.student-meta{font-size:0.8rem;color:var(--text-muted);margin-top:4px;}
+.student-progress-bar{height:6px;background:var(--border);border-radius:3px;margin-top:10px;overflow:hidden;}
+.student-progress-fill{height:100%;background:linear-gradient(90deg,var(--purple),#9B59B6);border-radius:3px;transition:width 0.5s;}
+
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;display:none;align-items:center;justify-content:center;padding:16px;}
+.modal-overlay.show{display:flex;}
+.modal{background:white;border-radius:20px;padding:28px;width:100%;max-width:480px;max-height:85vh;overflow-y:auto;}
+.modal h3{font-size:1.2rem;font-weight:800;margin-bottom:20px;}
+.form-field{margin-bottom:16px;}
+.form-field label{display:block;font-size:0.82rem;font-weight:600;color:var(--text-muted);margin-bottom:6px;}
+.form-field input,.form-field select,.form-field textarea{width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:10px;font-family:'Nunito',sans-serif;font-size:0.92rem;outline:none;transition:border-color 0.2s;}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus{border-color:var(--primary);}
+.form-field textarea{resize:vertical;min-height:80px;}
+.modal-btns{display:flex;gap:10px;margin-top:8px;}
+.btn-cancel{flex:1;padding:12px;background:var(--bg);border:1.5px solid var(--border);border-radius:10px;font-family:'Nunito',sans-serif;font-size:0.92rem;font-weight:700;cursor:pointer;}
+.btn-save{flex:2;padding:12px;background:var(--primary);color:white;border:none;border-radius:10px;font-family:'Nunito',sans-serif;font-size:0.92rem;font-weight:700;cursor:pointer;}
+
+.log-entry{background:var(--bg);border-radius:10px;padding:12px 14px;margin-bottom:8px;}
+.log-date{font-size:0.72rem;color:var(--text-muted);margin-bottom:4px;}
+.log-text{font-size:0.85rem;line-height:1.5;}
+
+.badge-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+.badge{padding:4px 10px;border-radius:100px;font-size:0.72rem;font-weight:700;}
+.badge-blue{background:#EEF4FF;color:var(--primary);}
+.badge-green{background:#E8F8F0;color:var(--green);}
+.badge-gold{background:#FFF8EC;color:#C17A00;}
+
+@media(max-width:480px){
+  .level-grid{grid-template-columns:repeat(3,1fr);}
+  .vocab-grid{grid-template-columns:1fr;}
+  .mode-card{padding:18px;}
+  .mode-icon{width:52px;height:52px;font-size:1.6rem;}
+}
+
+@media print{
+  .app-header,.back-btn,.print-btn,.fc-controls,.answer-options{display:none!important;}
+  .screen{display:block!important;}
+  body{background:white;}
+  .lesson-card{border:1px solid #ccc;box-shadow:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- =================== HOME SCREEN =================== -->
+<div id="homeScreen" class="screen active">
+  <div class="home-inner">
+    <div class="flag-strip"><div class="flag-red"></div><div class="flag-blue"></div><div class="flag-red2"></div></div>
+    <div class="home-logo">
+      <span class="icon">📚</span>
+      <h1>English for Laos</h1>
+      <div class="lao-title">ພາສາອັງກິດສຳລັບລາວ</div>
+      <div class="subtitle">Complete K–12 English Teaching System</div>
+    </div>
+    <div class="mode-cards">
+      <div class="mode-card" onclick="showScreen(&#39;teacherScreen&#39;)">
+        <div class="mode-icon teacher">👨‍🏫</div>
+        <div class="mode-info">
+          <h2>Teacher Mode</h2>
+          <div class="lao">ໂໝດຄູສອນ</div>
+          <p>Full lesson plans for every level and topic</p>
+        </div>
+        <span style="color:rgba(255,255,255,0.5);font-size:1.3rem;">›</span>
+      </div>
+      <div class="mode-card" onclick="showScreen(&#39;studentScreen&#39;)">
+        <div class="mode-icon student">👨‍🎓</div>
+        <div class="mode-info">
+          <h2>Student Practice</h2>
+          <div class="lao">ການຝຶກຂອງນັກຮຽນ</div>
+          <p>Flashcards, exercises and speaking practice</p>
+        </div>
+        <span style="color:rgba(255,255,255,0.5);font-size:1.3rem;">›</span>
+      </div>
+      <div class="mode-card" onclick="showScreen(&#39;trackerScreen&#39;)">
+        <div class="mode-icon tracker">📊</div>
+        <div class="mode-info">
+          <h2>Student Tracker</h2>
+          <div class="lao">ຕິດຕາມນັກຮຽນ</div>
+          <p>Track progress for each student</p>
+        </div>
+        <span style="color:rgba(255,255,255,0.5);font-size:1.3rem;">›</span>
+      </div>
+    </div>
+    <div class="version-tag">English for Laos v1.0 · Works Offline · No Internet Required</div>
+  </div>
+</div>
+
+<!-- =================== TEACHER SCREEN =================== -->
+<div id="teacherScreen" class="screen">
+  <div class="app-header">
+    <button class="back-btn" onclick="showScreen(&#39;homeScreen&#39;)">‹</button>
+    <div class="header-title">
+      <h2>Teacher Mode — ໂໝດຄູສອນ</h2>
+      <div class="lao-sub">Select a level and topic to view the lesson plan</div>
+    </div>
+  </div>
+  <div class="content-area">
+    <div id="teacherLevelSelect">
+      <div style="margin-bottom:16px;">
+        <div style="font-size:0.72rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:12px;">SELECT SKILL LEVEL · ເລືອກລະດັບ</div>
+        <div class="level-grid" id="teacherLevelGrid">
+    <div class="level-btn" onclick="selectTeacherLevel(1)" id="tlvl-1">
+      <div class="lv-num">1</div>
+      <div class="lv-label">Kindergarten</div>
+      <div class="lv-age">Age 5–6</div>
+    </div>
+    <div class="level-btn" onclick="selectTeacherLevel(2)" id="tlvl-2">
+      <div class="lv-num">2</div>
+      <div class="lv-label">Grade 1</div>
+      <div class="lv-age">Age 6–7</div>
+    </div>
+    <div class="level-btn" onclick="selectTeacherLevel(3)" id="tlvl-3">
+      <div class="lv-num">3</div>
+      <div class="lv-label">Grade 2</div>
+      <div class="lv-age">Age 7–9</div>
+    </div>
+    <div class="level-btn" onclick="selectTeacherLevel(4)" id="tlvl-4">
+      <div class="lv-num">4</div>
+      <div class="lv-label">Grade 3</div>
+      <div class="lv-age">Age 8–10</div>
+    </div>
+    <div class="level-btn active" onclick="selectTeacherLevel(5)" id="tlvl-5">
+      <div class="lv-num">5</div>
+      <div class="lv-label">Grade 4</div>
+      <div class="lv-age">Age 9–11</div>
+    </div>
+    <div class="level-btn" onclick="selectTeacherLevel(6)" id="tlvl-6">
+      <div class="lv-num">6</div>
+      <div class="lv-label">Grade 5</div>
+      <div class="lv-age">Age 10–12</div>
+    </div>
+    <div class="level-btn" onclick="selectTeacherLevel(7)" id="tlvl-7">
+      <div class="lv-num">7</div>
+      <div class="lv-label">Grade 6</div>
+      <div class="lv-age">Age 11-13</div>
+    </div>
+    <div class="level-btn" onclick="selectTeacherLevel(8)" id="tlvl-8">
+      <div class="lv-num">8</div>
+      <div class="lv-label">Grade 7</div>
+      <div class="lv-age">Age 12-14</div>
+    </div>
+    <div class="level-btn" onclick="selectTeacherLevel(9)" id="tlvl-9">
+      <div class="lv-num">9</div>
+      <div class="lv-label">Grade 8</div>
+      <div class="lv-age">Age 13-15</div>
+    </div>
+    <div class="level-btn" onclick="selectTeacherLevel(10)" id="tlvl-10">
+      <div class="lv-num">10</div>
+      <div class="lv-label">High School</div>
+      <div class="lv-age">Age 14-17</div>
+    </div>
+    <div class="level-btn" onclick="selectTeacherLevel(11)" id="tlvl-11">
+      <div class="lv-num">11</div>
+      <div class="lv-label">Advanced</div>
+      <div class="lv-age">Age 16-18</div>
+    </div>
+    <div class="level-btn" onclick="selectTeacherLevel(12)" id="tlvl-12">
+      <div class="lv-num">12</div>
+      <div class="lv-label">College Level</div>
+      <div class="lv-age">Age 18+</div>
+    </div></div>
+      </div>
+      <div id="teacherTopicList" style="display: none;">
+        <div style="font-size:0.72rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:12px;">SELECT TOPIC · ເລືອກຫົວຂໍ້</div>
+        <div class="topic-list" id="teacherTopics">
+    <div class="topic-btn" onclick="showTeacherLesson(&#39;l5t1&#39;)">
+      <span class="topic-emoji">💭</span>
+      <div class="topic-info">
+        <div class="t-name">Giving Opinions</div>
+        <div class="t-lao">ການສະແດງຄວາມຄິດເຫັນ</div>
+      </div>
+      <span class="topic-arrow">›</span>
+    </div>
+    <div class="topic-btn" onclick="showTeacherLesson(&#39;l5t2&#39;)">
+      <span class="topic-emoji">📚</span>
+      <div class="topic-info">
+        <div class="t-name">Reading Comprehension</div>
+        <div class="t-lao">ຄວາມເຂົ້າໃຈໃນການອ່ານ</div>
+      </div>
+      <span class="topic-arrow">›</span>
+    </div>
+    <div class="topic-btn" onclick="showTeacherLesson(&#39;l5t3&#39;)">
+      <span class="topic-emoji">✉️</span>
+      <div class="topic-info">
+        <div class="t-name">Letter Writing</div>
+        <div class="t-lao">ການຂຽນຈົດໝາຍ</div>
+      </div>
+      <span class="topic-arrow">›</span>
+    </div>
+    <div class="topic-btn" onclick="showTeacherLesson(&#39;l5t4&#39;)">
+      <span class="topic-emoji">❓</span>
+      <div class="topic-info">
+        <div class="t-name">Asking Questions</div>
+        <div class="t-lao">ການຖາມຄຳຖາມ</div>
+      </div>
+      <span class="topic-arrow">›</span>
+    </div>
+    <div class="topic-btn" onclick="showTeacherLesson(&#39;l5t5&#39;)">
+      <span class="topic-emoji">⚖️</span>
+      <div class="topic-info">
+        <div class="t-name">Comparing Things</div>
+        <div class="t-lao">ການປຽບທຽບ</div>
+      </div>
+      <span class="topic-arrow">›</span>
+    </div>
+    <div class="topic-btn" onclick="showTeacherLesson(&#39;l5t6&#39;)">
+      <span class="topic-emoji">📰</span>
+      <div class="topic-info">
+        <div class="t-name">Current Events</div>
+        <div class="t-lao">ເຫດການປະຈຸບັນ</div>
+      </div>
+      <span class="topic-arrow">›</span>
+    </div>
+    <div class="topic-btn" onclick="showTeacherLesson(&#39;l5t7&#39;)">
+      <span class="topic-emoji">📱</span>
+      <div class="topic-info">
+        <div class="t-name">Technology</div>
+        <div class="t-lao">ເທັກໂນໂລຊີ</div>
+      </div>
+      <span class="topic-arrow">›</span>
+    </div>
+    <div class="topic-btn" onclick="showTeacherLesson(&#39;l5t8&#39;)">
+      <span class="topic-emoji">🌍</span>
+      <div class="topic-info">
+        <div class="t-name">Environment</div>
+        <div class="t-lao">ສິ່ງແວດລ້ອມ</div>
+      </div>
+      <span class="topic-arrow">›</span>
+    </div></div>
+      </div>
+    </div>
+    <div id="teacherLessonView" style="display: block;">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+      <button onclick="document.getElementById(&#39;teacherLessonView&#39;).style.display=&#39;none&#39;;document.getElementById(&#39;teacherTopicList&#39;).style.display=&#39;block&#39;;" style="background:#EEF4FF;border:none;border-radius:10px;padding:8px 16px;color:var(--primary);font-family:Nunito,sans-serif;font-weight:700;cursor:pointer;">‹ Back</button>
+      <div>
+        <div style="font-size:1.1rem;font-weight:800;">📚 Reading Comprehension</div>
+        <div style="font-family:Sarabun,sans-serif;font-size:0.85rem;color:var(--text-muted);">ຄວາມເຂົ້າໃຈໃນການອ່ານ · Level 5</div>
+      </div>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-section-title"><span class="dot"></span> Objective</div>
+      <div class="lesson-text">Students will read a short English paragraph and answer questions</div>
+      <div class="lao-text">ອ່ານ ແລະ ຕອບຄຳຖາມ</div>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-section-title"><span class="dot"></span> Session Timeline</div>
+      <div class="timeline">
+        
+          <div class="tl-item">
+            <div class="tl-dot">1</div>
+            <div class="tl-body">
+              <div class="tl-time">5 min</div>
+              <div class="tl-title">Warm-Up</div>
+              <div class="tl-desc">Read one simple English sentence out loud together. Student explains what they understood.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">2</div>
+            <div class="tl-body">
+              <div class="tl-time">10 min</div>
+              <div class="tl-title">Vocabulary</div>
+              <div class="tl-desc">Teach all 8 vocabulary words using Lao translations</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">3</div>
+            <div class="tl-body">
+              <div class="tl-time">25 min</div>
+              <div class="tl-title">Main Activity</div>
+              <div class="tl-desc">Read a short paragraph about Laos together. Answer who, what, where, when questions....</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">4</div>
+            <div class="tl-body">
+              <div class="tl-time">10 min</div>
+              <div class="tl-title">Practice</div>
+              <div class="tl-desc">Answer comprehension questions about the paragraph.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">5</div>
+            <div class="tl-body">
+              <div class="tl-time">5 min</div>
+              <div class="tl-title">Speaking</div>
+              <div class="tl-desc">Speaking prompts and open conversation</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">6</div>
+            <div class="tl-body">
+              <div class="tl-time">2 min</div>
+              <div class="tl-title">Homework</div>
+              <div class="tl-desc">Read the paragraph 3 times tonight. Write 2 questions about it.</div>
+            </div>
+          </div>
+      </div>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-section-title"><span class="dot"></span> Vocabulary (8 words)</div>
+      <div class="vocab-grid">
+        
+          <div class="vocab-card">
+            <div class="vocab-english">Paragraph</div>
+            <div class="vocab-lao">ຕອນ</div>
+            <div class="vocab-def">A group of sentences</div>
+          </div>
+          <div class="vocab-card">
+            <div class="vocab-english">Main idea</div>
+            <div class="vocab-lao">ແນວຄວາມຄິດຫຼັກ</div>
+            <div class="vocab-def">The most important point</div>
+          </div>
+          <div class="vocab-card">
+            <div class="vocab-english">Detail</div>
+            <div class="vocab-lao">ລາຍລະອຽດ</div>
+            <div class="vocab-def">Small piece of information</div>
+          </div>
+          <div class="vocab-card">
+            <div class="vocab-english">Vocabulary</div>
+            <div class="vocab-lao">ຄຳສັບ</div>
+            <div class="vocab-def">Words and their meanings</div>
+          </div>
+          <div class="vocab-card">
+            <div class="vocab-english">Summarize</div>
+            <div class="vocab-lao">ສະຫຼຸບ</div>
+            <div class="vocab-def">Tell the main points briefly</div>
+          </div>
+          <div class="vocab-card">
+            <div class="vocab-english">Understand</div>
+            <div class="vocab-lao">ເຂົ້າໃຈ</div>
+            <div class="vocab-def">Know the meaning</div>
+          </div>
+          <div class="vocab-card">
+            <div class="vocab-english">Question</div>
+            <div class="vocab-lao">ຄຳຖາມ</div>
+            <div class="vocab-def">Something you ask</div>
+          </div>
+          <div class="vocab-card">
+            <div class="vocab-english">Answer</div>
+            <div class="vocab-lao">ຄຳຕອບ</div>
+            <div class="vocab-def">Response to a question</div>
+          </div>
+      </div>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-section-title"><span class="dot"></span> Warm-Up · 5 min</div>
+      <div class="lesson-text">Read one simple English sentence out loud together. Student explains what they understood.</div>
+      <div class="lao-text">ອ່ານ ແລະ ອະທິບາຍ</div>
+      <div class="tip-box"><div style="font-size:0.65rem;font-weight:700;letter-spacing:1.5px;color:var(--gold);margin-bottom:4px;">TEACHER TIP</div><div style="font-size:0.82rem;color:#7A5500;">Short successful reading experiences build confidence. Always start with text that is slightly below the student's level to ensure success.</div></div>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-section-title"><span class="dot"></span> Main Activity · 25 min</div>
+      <div class="lesson-text">Read a short paragraph about Laos together. Answer who, what, where, when questions.</div>
+      <div class="script-box">
+        <div class="script-label">EXAMPLE SCRIPT · ສຄຣິບຕົວຢ່າງ</div>
+        <div class="script-text">[Read together] 'Laos is a beautiful country in Southeast Asia. The Mekong River runs through Laos. Many people farm rice. The capital city is Vientiane.'
+Teacher: 'Where is Laos?'
+Student: 'In Southeast Asia!'
+Teacher: 'What river is in Laos?'
+Student: 'The Mekong River!'</div>
+      </div>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-section-title"><span class="dot"></span> Practice Exercise · 10 min</div>
+      <div class="lesson-text">Answer comprehension questions about the paragraph.</div>
+      <div style="margin-top:10px;">
+        <div class="example-row">→ What is the capital of Laos?</div><div class="example-row">→ What do many people do in Laos?</div><div class="example-row">→ Where does the Mekong River flow?</div>
+      </div>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-section-title"><span class="dot"></span> Speaking Prompts</div>
+      <div class="prompt-row"><span class="prompt-num">1.</span><span class="prompt-text">Tell me 3 things from the paragraph</span></div><div class="prompt-row"><span class="prompt-num">2.</span><span class="prompt-text">What new words did you learn?</span></div><div class="prompt-row"><span class="prompt-num">3.</span><span class="prompt-text">Can you summarize the paragraph in one sentence?</span></div>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-section-title"><span class="dot"></span> Homework · ການບ້ານ</div>
+      <div class="hw-box"><div class="lesson-text">Read the paragraph 3 times tonight. Write 2 questions about it.</div></div>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-section-title"><span class="dot"></span> Teacher Notes</div>
+      <div class="notes-box"><div class="lesson-text">Using Laos-specific reading content is far more engaging than generic English texts. Students are reading about something they know and care about.</div></div>
+    </div>
+
+    <button class="print-btn" onclick="window.print()">🖨 Print This Lesson Plan</button>
+  </div>
+  </div>
+</div>
+
+<!-- =================== STUDENT SCREEN =================== -->
+<div id="studentScreen" class="screen">
+  <div class="app-header">
+    <button class="back-btn" onclick="showScreen(&#39;homeScreen&#39;)">‹</button>
+    <div class="header-title">
+      <h2>Student Practice · ການຝຶກ</h2>
+      <div class="lao-sub">Choose your level to start practicing</div>
+    </div>
+  </div>
+  <div class="content-area">
+    <div id="studentLevelSelect">
+      <div style="font-size:0.72rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:12px;">YOUR LEVEL · ລະດັບຂອງທ່ານ</div>
+      <div class="level-grid" id="studentLevelGrid"></div>
+    </div>
+    <div id="studentTopicSelect" style="display:none;">
+      <div style="font-size:0.72rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:12px;">CHOOSE TOPIC · ເລືອກຫົວຂໍ້</div>
+      <div class="topic-list" id="studentTopics"></div>
+    </div>
+    <div id="studentPracticeArea" style="display:none;"></div>
+  </div>
+</div>
+
+<!-- =================== TRACKER SCREEN =================== -->
+<div id="trackerScreen" class="screen">
+  <div class="app-header">
+    <button class="back-btn" onclick="showScreen(&#39;homeScreen&#39;)">‹</button>
+    <div class="header-title">
+      <h2>Student Tracker · ຕິດຕາມ</h2>
+      <div class="lao-sub">Track each student's progress</div>
+    </div>
+  </div>
+  <div class="content-area">
+    <button class="add-student-btn" onclick="openAddStudent()">+ Add New Student · ເພີ່ມນັກຮຽນໃໝ່</button>
+    <div id="studentList"></div>
+  </div>
+</div>
+
+<!-- ADD STUDENT MODAL -->
+<div class="modal-overlay" id="addStudentModal">
+  <div class="modal">
+    <h3>Add New Student · ເພີ່ມນັກຮຽນໃໝ່</h3>
+    <div class="form-field"><label>Student Name · ຊື່ນັກຮຽນ</label><input type="text" id="newStudentName" placeholder="Enter name..."></div>
+    <div class="form-field"><label>Age · ອາຍຸ</label><input type="text" id="newStudentAge" placeholder="e.g. 8"></div>
+    <div class="form-field">
+      <label>Current Level · ລະດັບ</label>
+      <select id="newStudentLevel">
+        <option value="1">Level 1 — Kindergarten</option>
+        <option value="2">Level 2 — Grade 1</option>
+        <option value="3">Level 3 — Grade 2</option>
+        <option value="4">Level 4 — Grade 3</option>
+        <option value="5">Level 5 — Grade 4</option>
+        <option value="6">Level 6 — Grade 5</option>
+        <option value="7">Level 7 — Grade 6</option>
+        <option value="8">Level 8 — Grade 7</option>
+        <option value="9">Level 9 — Grade 8</option>
+        <option value="10">Level 10 — High School</option>
+        <option value="11">Level 11 — Advanced</option>
+        <option value="12">Level 12 — College</option>
+      </select>
+    </div>
+    <div class="form-field"><label>Notes · ບັນທຶກ</label><textarea id="newStudentNotes" placeholder="Any notes about this student..."></textarea></div>
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="closeModal(&#39;addStudentModal&#39;)">Cancel</button>
+      <button class="btn-save" onclick="saveNewStudent()">Save Student</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOG SESSION MODAL -->
+<div class="modal-overlay" id="logSessionModal">
+  <div class="modal">
+    <h3>Log Session · ບັນທຶກບົດຮຽນ</h3>
+    <div class="form-field"><label>Topic Covered · ຫົວຂໍ້ທີ່ສອນ</label><input type="text" id="logTopic" placeholder="e.g. Greetings, Numbers..."></div>
+    <div class="form-field"><label>Student Performance · ການປະຕິບັດ</label>
+      <select id="logPerformance">
+        <option value="⭐⭐⭐ Excellent">⭐⭐⭐ Excellent</option>
+        <option value="⭐⭐ Good">⭐⭐ Good</option>
+        <option value="⭐ Needs Practice">⭐ Needs Practice</option>
+      </select>
+    </div>
+    <div class="form-field"><label>Notes · ບັນທຶກ</label><textarea id="logNotes" placeholder="What went well? What needs work?"></textarea></div>
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="closeModal(&#39;logSessionModal&#39;)">Cancel</button>
+      <button class="btn-save" onclick="saveSession()">Save Log</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// =================== CURRICULUM DATA ===================
+const CURRICULUM = {
+  levels: [
+    {
+      id:1, title:"Level 1", grade:"Kindergarten", age:"Age 5–6",
+      desc:"First steps in English with heavy Lao support",
+      descLao:"ກ້າວທຳອິດໃນພາສາອັງກິດ",
+      langMix:"70% Lao support",
+      topics:[
+        {
+          id:"l1t1", name:"Greetings", nameLao:"ການທັກທາຍ", emoji:"👋",
+          vocab:[
+            {e:"Hello",l:"ສະບາຍດີ",d:"A friendly greeting"},
+            {e:"Goodbye",l:"ລາກ່ອນ",d:"When you leave"},
+            {e:"Thank you",l:"ຂອບໃຈ",d:"Show gratitude"},
+            {e:"Please",l:"ກະລຸນາ",d:"Polite request"},
+            {e:"Yes",l:"ແມ່ນ",d:"Agree or confirm"},
+            {e:"No",l:"ບໍ່",d:"Disagree or refuse"},
+            {e:"Good morning",l:"ສະບາຍດີຕອນເຊົ້າ",d:"Morning greeting"},
+            {e:"My name is...",l:"ຂ້ອຍຊື່...",d:"Introduce yourself"}
+          ],
+          flashcards:[
+            {p:"How do you say ສະບາຍດີ in English?",h:"ທັກທາຍຄົນ",a:"Hello"},
+            {p:"How do you say ຂອບໃຈ in English?",h:"ຂອບໃຈຄົນ",a:"Thank you"},
+            {p:"What is ລາກ່ອນ in English?",h:"ເວລາຈາກໄປ",a:"Goodbye"}
+          ],
+          lesson:{
+            obj:"Students will learn basic English greetings and introduce themselves",
+            objLao:"ນັກຮຽນຈະຮຽນການທັກທາຍພາສາອັງກິດ ແລະ ແນະນຳຕົວເອງ",
+            warmup:{dur:"5 min",act:"Teacher and student wave and say Hello and Goodbye back and forth 5 times. Make it fun and silly — wave big, wave small, wave fast, wave slow.",actLao:"ຄູ ແລະ ນັກຮຽນ ໂບກມື ແລະ ເວົ້າ Hello ແລະ Goodbye ສະຫຼັບກັນ 5 ຄັ້ງ",tip:"Exaggerate your expressions — big smile for Hello, sad face for Goodbye. Young kids mirror expressions naturally."},
+            main:{dur:"15 min",desc:"Teach each greeting word by pairing it with an action. Hello = wave. Goodbye = wave and turn away. Thank you = bow slightly. Please = hands together. Practice each one 3 times before moving to the next.",script:"Teacher: 'Say Hello!' [wave big]\nStudent: 'Hello!'\nTeacher: 'ດີຫຼາຍ! Very good! Now say Thank you!' [bow]\nStudent: 'Thank you!'\nTeacher: 'ເກັ່ງ! Excellent!'"},
+            practice:{dur:"10 min",inst:"Role play a short meeting. Teacher pretends to be a new friend. Student must greet, say their name, and say goodbye.",examples:["Hello! My name is ___","Thank you!","Goodbye!"]},
+            speaking:["Say Hello to your teacher","Say your name in English","Say Goodbye and wave"],
+            hw:"Practice saying Hello, Thank you, and Goodbye to 3 family members today. ສອນຄອບຄົວຂອງທ່ານ 3 ຄຳ.",
+            notes:"For Level 1 students use lots of physical gestures. Never move on until the student can say each word clearly. Repeat each word minimum 5 times. Smile and celebrate every small win — confidence is the goal at this stage."
+          }
+        },
+        {
+          id:"l1t2", name:"Numbers 1–10", nameLao:"ຕົວເລກ 1–10", emoji:"🔢",
+          vocab:[
+            {e:"One",l:"ໜຶ່ງ",d:"The number 1"},
+            {e:"Two",l:"ສອງ",d:"The number 2"},
+            {e:"Three",l:"ສາມ",d:"The number 3"},
+            {e:"Four",l:"ສີ່",d:"The number 4"},
+            {e:"Five",l:"ຫ້າ",d:"The number 5"},
+            {e:"Six",l:"ຫົກ",d:"The number 6"},
+            {e:"Seven",l:"ເຈັດ",d:"The number 7"},
+            {e:"Eight",l:"ແປດ",d:"The number 8"},
+            {e:"Nine",l:"ເກົ້າ",d:"The number 9"},
+            {e:"Ten",l:"ສິບ",d:"The number 10"}
+          ].slice(0,8),
+          flashcards:[
+            {p:"How do you say ໜຶ່ງ in English?",h:"1",a:"One"},
+            {p:"How do you say ຫ້າ in English?",h:"5",a:"Five"},
+            {p:"What number is Ten?",h:"ສິບ",a:"10"}
+          ],
+          lesson:{
+            obj:"Students will count from 1 to 10 in English",
+            objLao:"ນັກຮຽນຈະນັບ 1 ຫາ 10 ເປັນພາສາອັງກິດ",
+            warmup:{dur:"5 min",act:"Count fingers together — hold up fingers one at a time and say the number in both Lao and English",actLao:"ນັບນິ້ວມືດ້ວຍກັນ — ຍົກນິ້ວ ແລະ ເວົ້າຕົວເລກທັງ 2 ພາສາ",tip:"Use physical objects — pencils, stones, anything nearby. Counting real objects sticks much better than abstract numbers."},
+            main:{dur:"15 min",desc:"Count objects in the room. Pick up items one at a time. Say the number in English. Have student repeat. Count up then count back down.",script:"Teacher: [holds up 1 pencil] 'One! ໜຶ່ງ! Say it — One!'\nStudent: 'One!'\nTeacher: [holds up 2] 'Two! ສອງ! Say it!'\nStudent: 'Two!'\nTeacher: 'Let's count together — One, Two, Three...'"},
+            practice:{dur:"10 min",inst:"Teacher holds up fingers randomly. Student calls out the number in English as fast as possible.",examples:["[3 fingers] — Three!","[7 fingers] — Seven!","[10 fingers] — Ten!"]},
+            speaking:["Count from 1 to 10 out loud","Count 10 objects in the room","Say your age in English"],
+            hw:"Count 10 things at home in English tonight. ນັບ 10 ສິ່ງຂອງຢູ່ເຮືອນ.",
+            notes:"Make it a game — who can count to 10 fastest? Clap along to the rhythm. Songs like 'One Two Three Four Five, Once I Caught a Fish Alive' are excellent for this level."
+          }
+        },
+        {
+          id:"l1t3", name:"Colors", nameLao:"ສີ", emoji:"🎨",
+          vocab:[
+            {e:"Red",l:"ສີແດງ",d:"The color of fire"},
+            {e:"Blue",l:"ສີຟ້າ",d:"The color of sky"},
+            {e:"Yellow",l:"ສີເຫຼືອງ",d:"The color of sun"},
+            {e:"Green",l:"ສີຂຽວ",d:"The color of grass"},
+            {e:"White",l:"ສີຂາວ",d:"The color of clouds"},
+            {e:"Black",l:"ສີດຳ",d:"The color of night"},
+            {e:"Orange",l:"ສີສົ້ມ",d:"The color of oranges"},
+            {e:"Pink",l:"ສີບົວ",d:"A light red color"}
+          ],
+          flashcards:[
+            {p:"What color is ສີຟ້າ in English?",h:"ສີຂອງທ້ອງຟ້າ",a:"Blue"},
+            {p:"How do you say ສີຂຽວ in English?",h:"ສີຂອງຫຍ້າ",a:"Green"},
+            {p:"What color is ສີແດງ?",h:"ສີຂອງໄຟ",a:"Red"}
+          ],
+          lesson:{
+            obj:"Students will identify and name 8 colors in English",
+            objLao:"ນັກຮຽນຈະຮູ້ຈັກ ແລະ ບອກຊື່ 8 ສີໃນພາສາອັງກິດ",
+            warmup:{dur:"5 min",act:"Point to things in the room and ask 'What color is this?' in Lao first, then teach the English word",actLao:"ຊີ້ໃສ່ສິ່ງຂອງໃນຫ້ອງ ແລະ ຖາມວ່າ 'ສີຫຍັງ?' ເປັນພາສາລາວກ່ອນ",tip:"Bring colored pencils or crayons if possible. Holding the actual color while saying the word creates a strong memory link."},
+            main:{dur:"15 min",desc:"Point to colors around the room. Say the English color word. Student repeats. Then ask student to find something that color in the room.",script:"Teacher: [points to sky/blue object] 'Blue! ສີຟ້າ! Blue!'\nStudent: 'Blue!'\nTeacher: 'Find something blue in this room!'\nStudent: [points to object]\nTeacher: 'Yes! That is blue! ຖືກຕ້ອງ!'"},
+            practice:{dur:"10 min",inst:"Teacher points to random colored objects. Student names the color in English.",examples:["[points to red item] — Red!","[points to green item] — Green!","[points to yellow item] — Yellow!"]},
+            speaking:["What is your favorite color in English?","Name 3 colors you can see right now","What color is the sky?"],
+            hw:"Find 5 colored objects at home and practice the English color name. ຊອກຫາ 5 ສີຢູ່ເຮືອນ.",
+            notes:"Drawing and coloring activities work extremely well here. Have student draw a simple picture and label each color in English."
+          }
+        },
+        {
+          id:"l1t4", name:"Animals", nameLao:"ສັດ", emoji:"🐘",
+          vocab:[
+            {e:"Dog",l:"ໝາ",d:"A common pet that barks"},
+            {e:"Cat",l:"ແມວ",d:"A common pet that meows"},
+            {e:"Elephant",l:"ຊ້າງ",d:"A large grey animal"},
+            {e:"Fish",l:"ປາ",d:"Lives in water"},
+            {e:"Bird",l:"ນົກ",d:"Has wings and can fly"},
+            {e:"Cow",l:"ງົວ",d:"A farm animal, gives milk"},
+            {e:"Pig",l:"ໝູ",d:"A pink farm animal"},
+            {e:"Monkey",l:"ລີງ",d:"Climbs trees, loves bananas"}
+          ],
+          flashcards:[
+            {p:"What is ຊ້າງ in English?",h:"ສັດໃຫຍ່ສີຂີ້ເທົ່າ",a:"Elephant"},
+            {p:"What is ໝາ in English?",h:"ສັດລ້ຽງທົ່ວໄປ",a:"Dog"},
+            {p:"What is ນົກ in English?",h:"ບິນໄດ້",a:"Bird"}
+          ],
+          lesson:{
+            obj:"Students will name common animals in English",
+            objLao:"ນັກຮຽນຈະຮຽນຊື່ສັດທົ່ວໄປໃນພາສາອັງກິດ",
+            warmup:{dur:"5 min",act:"Make animal sounds together — bark like a dog, meow like a cat, trumpet like an elephant. Ask student to guess the animal in Lao, then teach English name.",actLao:"ທຳສຽງສັດດ້ວຍກັນ — ເພື່ອໃຫ້ນັກຮຽນທາຍ",tip:"Animal sounds are universal and hilarious for young kids. This warmup always creates energy and openness for learning."},
+            main:{dur:"15 min",desc:"Show pictures or draw simple animals. Say the English name with the sound. Student repeats the name and makes the sound.",script:"Teacher: [draws elephant or shows picture] 'Elephant! ຊ້າງ! Elephant makes this sound — PAAARP!'\nStudent: 'Elephant! PAAARP!'\nTeacher: 'ເກັ່ງຫຼາຍ! Perfect!'"},
+            practice:{dur:"10 min",inst:"Teacher makes the animal sound. Student guesses and says the English name.",examples:["[bark bark] — Dog!","[meow meow] — Cat!","[moo moo] — Cow!"]},
+            speaking:["What is your favorite animal in English?","Name 3 animals you have seen","Can you make the elephant sound?"],
+            hw:"Tell your family the English names of 5 animals. ບອກຄອບຄົວຂອງທ່ານ 5 ຊື່ສັດ.",
+            notes:"Connect to local Laos animals — elephants are culturally significant in Laos. Students connect faster with animals they have seen in real life."
+          }
+        },
+        {
+          id:"l1t5", name:"Family", nameLao:"ຄອບຄົວ", emoji:"👨‍👩‍👧",
+          vocab:[
+            {e:"Mother",l:"ແມ່",d:"Your female parent"},
+            {e:"Father",l:"ພໍ່",d:"Your male parent"},
+            {e:"Sister",l:"ເອື້ອຍ/ນ້ອງສາວ",d:"A girl in your family"},
+            {e:"Brother",l:"ອ້າຍ/ນ້ອງຊາຍ",d:"A boy in your family"},
+            {e:"Grandmother",l:"ຍ່າ/ຕາ",d:"Your parent's mother"},
+            {e:"Grandfather",l:"ອ້ຽ/ປູ່",d:"Your parent's father"},
+            {e:"Baby",l:"ເດັກອ່ອນ",d:"A very young child"},
+            {e:"Family",l:"ຄອບຄົວ",d:"All your relatives together"}
+          ],
+          flashcards:[
+            {p:"What is ແມ່ in English?",h:"ພໍ່ແມ່ຍິງ",a:"Mother"},
+            {p:"What is ພໍ່ in English?",h:"ພໍ່ຜູ້ຊາຍ",a:"Father"},
+            {p:"What is ເອື້ອຍ in English?",h:"ຜູ້ຍິງໃນຄອບຄົວ",a:"Sister"}
+          ],
+          lesson:{
+            obj:"Students will name family members in English",
+            objLao:"ນັກຮຽນຈະຮຽນຊື່ສະມາຊິກຄອບຄົວໃນພາສາອັງກິດ",
+            warmup:{dur:"5 min",act:"Ask student to describe their family in Lao. How many people? Then introduce the English words for each family member they mentioned.",actLao:"ຖາມນັກຮຽນກ່ຽວກັບຄອບຄົວຕົນເອງ",tip:"Personal connection to the content makes vocabulary stick. Always relate new words to the student's actual life."},
+            main:{dur:"15 min",desc:"Student draws their family. For each person they draw, teacher teaches the English word. Label the drawing in English.",script:"Teacher: 'Draw your mother. ແຕ້ມຮູບແມ່ຂອງເຈົ້າ'\nStudent: [draws]\nTeacher: 'Good! This is Mother. ນີ້ຄືMother. Say it — Mother!'\nStudent: 'Mother!'"},
+            practice:{dur:"10 min",inst:"Teacher points to each drawing. Student says the English family word.",examples:["[points to mother drawing] — Mother!","[points to father drawing] — Father!","[points to sister drawing] — Sister!"]},
+            speaking:["How many people are in your family?","What is your mother's name?","Do you have a brother or sister?"],
+            hw:"Teach your family their English names tonight. ສອນຄອບຄົວຂອງທ່ານຊື່ຂອງພວກເຂົາ.",
+            notes:"Be sensitive — some students may not have both parents or may have non-traditional family structures. Focus on whoever is in their home."
+          }
+        },
+        {
+          id:"l1t6", name:"Body Parts", nameLao:"ສ່ວນຂອງຮ່າງກາຍ", emoji:"🙋",
+          vocab:[
+            {e:"Head",l:"ຫົວ",d:"The top of your body"},
+            {e:"Eyes",l:"ຕາ",d:"You see with these"},
+            {e:"Nose",l:"ດັງ",d:"You smell with this"},
+            {e:"Mouth",l:"ປາກ",d:"You eat and speak with this"},
+            {e:"Ears",l:"ຫູ",d:"You hear with these"},
+            {e:"Hands",l:"ມື",d:"At the end of your arms"},
+            {e:"Feet",l:"ຕີນ",d:"At the end of your legs"},
+            {e:"Stomach",l:"ທ້ອງ",d:"In the middle of your body"}
+          ],
+          flashcards:[
+            {p:"What is ຫົວ in English?",h:"ຢູ່ເທິງສຸດຂອງຮ່າງກາຍ",a:"Head"},
+            {p:"What is ຕາ in English?",h:"ໃຊ້ເບິ່ງ",a:"Eyes"},
+            {p:"What is ມື in English?",h:"ຢູ່ທ້າຍແຂນ",a:"Hands"}
+          ],
+          lesson:{
+            obj:"Students will name body parts in English using the Head Shoulders Knees and Toes song",
+            objLao:"ນັກຮຽນຈະຮຽນຊື່ສ່ວນຕ່າງໆຂອງຮ່າງກາຍໂດຍໃຊ້ເພງ",
+            warmup:{dur:"5 min",act:"Play Simon Says in Lao first — 'Simon says touch your ຫົວ!' Then switch to English — 'Simon says touch your Head!'",actLao:"ຫຼິ້ນ Simon Says ເປັນພາສາລາວກ່ອນ ຈາກນັ້ນສ່ຽງໄປພາສາອັງກິດ",tip:"Head Shoulders Knees and Toes is universally known and works at every age. Even teens secretly enjoy it."},
+            main:{dur:"15 min",desc:"Teach Head Shoulders Knees and Toes song. Start slowly, pointing to each body part. Then speed up each round.",script:"Teacher: 'Head!' [touch head] 'ຫົວ! Head!'\nStudent: 'Head!' [touch head]\nTeacher: 'Shoulders!' [touch shoulders]\nStudent: 'Shoulders!'\nTeacher: 'Let's sing together — Head Shoulders Knees and Toes, Knees and Toes!'"},
+            practice:{dur:"10 min",inst:"Teacher touches a body part without saying the word. Student must say the English name.",examples:["[touch nose] — Nose!","[touch ears] — Ears!","[touch feet] — Feet!"]},
+            speaking:["Point to and name 5 body parts","What do you use your eyes for?","What do you use your hands for?"],
+            hw:"Sing Head Shoulders Knees and Toes for your family. ຮ້ອງເພງໃຫ້ຄອບຄົວຟັງ.",
+            notes:"This lesson is best done standing up. Movement dramatically helps retention for young learners. Don't stay seated."
+          }
+        },
+        {
+          id:"l1t7", name:"Food", nameLao:"ອາຫານ", emoji:"🍚",
+          vocab:[
+            {e:"Rice",l:"ເຂົ້າ",d:"The main food in Laos"},
+            {e:"Water",l:"ນ້ຳ",d:"What you drink"},
+            {e:"Banana",l:"ໝາກກ້ວຍ",d:"A yellow fruit"},
+            {e:"Mango",l:"ໝາກມ່ວງ",d:"A sweet tropical fruit"},
+            {e:"Fish",l:"ປາ",d:"Food from the river"},
+            {e:"Egg",l:"ໄຂ່",d:"Comes from a chicken"},
+            {e:"Bread",l:"ເຂົ້າຈີ່",d:"A baked food"},
+            {e:"Milk",l:"ນົມ",d:"White drink from cows"}
+          ],
+          flashcards:[
+            {p:"What is ເຂົ້າ in English?",h:"ອາຫານຫຼັກຂອງລາວ",a:"Rice"},
+            {p:"What is ໝາກກ້ວຍ in English?",h:"ໝາກໄມ້ສີເຫຼືອງ",a:"Banana"},
+            {p:"What is ນ້ຳ in English?",h:"ດື່ມທຸກວັນ",a:"Water"}
+          ],
+          lesson:{
+            obj:"Students will name common foods and drinks in English",
+            objLao:"ນັກຮຽນຈະຮຽນຊື່ອາຫານ ແລະ ເຄື່ອງດື່ມທົ່ວໄປໃນພາສາອັງກິດ",
+            warmup:{dur:"5 min",act:"Ask student what they had for breakfast in Lao. Then teach the English words for what they ate.",actLao:"ຖາມວ່ານັກຮຽນກິນຫຍັງຕອນເຊົ້າ",tip:"Starting with what they actually ate that morning makes food vocabulary immediately relevant and memorable."},
+            main:{dur:"15 min",desc:"Go through each food word. Mime eating or drinking each one. Make the 'delicious' sound for ones you like, disgusted face for ones you don't.",script:"Teacher: 'Rice! ເຂົ້າ! [mime eating rice] Mmm delicious! ອ່ອຍ! Say it — Rice!'\nStudent: 'Rice!'\nTeacher: 'Do you like rice? ທ່ານຊອບເຂົ້າບໍ?'\nStudent: 'Yes!'"},
+            practice:{dur:"10 min",inst:"Teacher mimes eating a food. Student guesses and says the English word.",examples:["[mime peeling banana] — Banana!","[mime drinking] — Water!","[mime cracking egg] — Egg!"]},
+            speaking:["What is your favorite food in English?","What did you eat for breakfast?","Do you like bananas?"],
+            hw:"Say the English name of everything you eat today. ເວົ້າຊື່ພາສາອັງກິດຂອງທຸກຢ່າງທີ່ກິນ.",
+            notes:"Connect to local Lao foods — sticky rice, som tum, laap. Teaching English names for familiar local foods builds confidence faster than teaching foreign foods."
+          }
+        },
+        {
+          id:"l1t8", name:"Classroom Objects", nameLao:"ສິ່ງຂອງໃນຫ້ອງຮຽນ", emoji:"✏️",
+          vocab:[
+            {e:"Pencil",l:"ດິນສໍ",d:"You write with this"},
+            {e:"Book",l:"ປຶ້ມ",d:"You read this"},
+            {e:"Table",l:"ໂຕະ",d:"You sit at this"},
+            {e:"Chair",l:"ເກົ້າອີ້",d:"You sit on this"},
+            {e:"Bag",l:"ກະເປົ໋າ",d:"You carry things in this"},
+            {e:"Paper",l:"ເຈ້ຍ",d:"You write on this"},
+            {e:"Door",l:"ປະຕູ",d:"You open this to enter"},
+            {e:"Window",l:"ປ່ອງຢ້ຽມ",d:"You can see outside through this"}
+          ],
+          flashcards:[
+            {p:"What is ດິນສໍ in English?",h:"ໃຊ້ຂຽນ",a:"Pencil"},
+            {p:"What is ປຶ້ມ in English?",h:"ໃຊ້ອ່ານ",a:"Book"},
+            {p:"What is ເກົ້າອີ້ in English?",h:"ນັ່ງ",a:"Chair"}
+          ],
+          lesson:{
+            obj:"Students will name classroom objects in English",
+            objLao:"ນັກຮຽນຈະຮຽນຊື່ສິ່ງຂອງໃນຫ້ອງຮຽນເປັນພາສາອັງກິດ",
+            warmup:{dur:"5 min",act:"Play I Spy — 'I spy with my little eye something that is... blue!' Student finds the object, teacher teaches English name.",actLao:"ຫຼິ້ນ I Spy — ຊອກຫາສິ່ງຂອງໃນຫ້ອງ",tip:"Label everything in the room with sticky note English labels. Passive exposure between lessons adds up significantly over time."},
+            main:{dur:"15 min",desc:"Touch each object in the room. Say its English name. Student repeats. Then student must touch the object when teacher says the English word.",script:"Teacher: [touches pencil] 'Pencil! ດິນສໍ! Say it — Pencil!'\nStudent: 'Pencil!'\nTeacher: 'Now touch the pencil!'\nStudent: [touches pencil]\nTeacher: 'ຖືກ! Correct!'"},
+            practice:{dur:"10 min",inst:"Teacher says an English word. Student must find and touch that object as fast as possible.",examples:["'Touch the book!' — [touches book]","'Touch the door!' — [touches door]","'Touch the window!' — [touches window]"]},
+            speaking:["Name 5 things you can see right now in English","What do you use a pencil for?","How many chairs are in this room?"],
+            hw:"Label 5 things at home with their English names written on paper. ຕິດປ້າຍພາສາອັງກິດໃສ່ 5 ສິ່ງຂອງ.",
+            notes:"Labeling the physical learning environment is one of the most effective passive learning strategies. Encourage your friend to put English labels on everything in the teaching space."
+          }
+        }
+      ]
+    },
+    {
+      id:2, title:"Level 2", grade:"Grade 1", age:"Age 6–7",
+      desc:"Building on basics with simple sentences",
+      descLao:"ສ້າງຕໍ່ຈາກພື້ນຖານດ້ວຍປະໂຫຍກງ່າຍໆ",
+      langMix:"65% Lao support",
+      topics:[
+        {
+          id:"l2t1", name:"Introductions", nameLao:"ການແນະນຳຕົວ", emoji:"🤝",
+          vocab:[
+            {e:"My name is",l:"ຂ້ອຍຊື່",d:"How to say your name"},
+            {e:"I am",l:"ຂ້ອຍແມ່ນ",d:"Say something about yourself"},
+            {e:"How are you?",l:"ເຈົ້າສະບາຍດີບໍ?",d:"Ask about someone's health"},
+            {e:"I am fine",l:"ຂ້ອຍສະບາຍດີ",d:"Say you are okay"},
+            {e:"Nice to meet you",l:"ຍິນດີທີ່ໄດ້ຮູ້ຈັກ",d:"First meeting greeting"},
+            {e:"Where are you from?",l:"ເຈົ້າມາຈາກໃສ?",d:"Ask someone's origin"},
+            {e:"I am from Laos",l:"ຂ້ອຍມາຈາກລາວ",d:"Say where you are from"},
+            {e:"How old are you?",l:"ເຈົ້າອາຍຸເທົ່າໃດ?",d:"Ask someone's age"}
+          ],
+          flashcards:[
+            {p:"How do you say ຂ້ອຍຊື່... in English?",h:"ບອກຊື່ຕົນເອງ",a:"My name is..."},
+            {p:"How do you ask ເຈົ້າສະບາຍດີບໍ? in English?",h:"ຖາມສຸຂະພາບ",a:"How are you?"},
+            {p:"What does 'Nice to meet you' mean?",h:"ຍິນດີທີ່ໄດ້ຮູ້ຈັກ",a:"Pleased to meet someone new"}
+          ],
+          lesson:{
+            obj:"Students will introduce themselves fully in English",
+            objLao:"ນັກຮຽນຈະແນະນຳຕົວເອງໄດ້ຢ່າງຄົບຖ້ວນ",
+            warmup:{dur:"5 min",act:"Teacher pretends to be a new student arriving in class. Acts shy and confused. Student must greet them in English.",actLao:"ຄູຫຼິ້ນເປັນນັກຮຽນໃໝ່ — ນັກຮຽນຕ້ອງທັກທາຍ",tip:"Role reversal is powerful — when teacher acts as the student, the learner's confidence spikes because they feel like the expert."},
+            main:{dur:"20 min",desc:"Teach the full introduction script. Drill it line by line. Then practice as a full conversation.",script:"Teacher: 'Hello! My name is [Teacher name]. What is your name?'\nStudent: 'My name is [Student name].'\nTeacher: 'Nice to meet you! How are you?'\nStudent: 'I am fine, thank you. How are you?'\nTeacher: 'I am very well! Where are you from?'\nStudent: 'I am from Laos.'"},
+            practice:{dur:"10 min",inst:"Student introduces themselves completely from memory without any prompts.",examples:["Hello! My name is ___","I am from Laos","Nice to meet you!"]},
+            speaking:["Introduce yourself completely in English","How old are you in English?","Where are you from?"],
+            hw:"Practice introducing yourself to 2 people at home in English. ແນະນຳຕົວເອງໃຫ້ 2 ຄົນຢູ່ບ້ານ.",
+            notes:"The introduction script is the single most important thing a beginner can learn. Master this before anything else. Practice it at the start of EVERY session as a warmup ritual."
+          }
+        },
+        {
+          id:"l2t2", name:"Numbers 11–20", nameLao:"ຕົວເລກ 11–20", emoji:"🔢",
+          vocab:[
+            {e:"Eleven",l:"ສິບເອັດ",d:"The number 11"},
+            {e:"Twelve",l:"ສິບສອງ",d:"The number 12"},
+            {e:"Thirteen",l:"ສິບສາມ",d:"The number 13"},
+            {e:"Fourteen",l:"ສິບສີ່",d:"The number 14"},
+            {e:"Fifteen",l:"ສິບຫ້າ",d:"The number 15"},
+            {e:"Sixteen",l:"ສິບຫົກ",d:"The number 16"},
+            {e:"Seventeen",l:"ສິບເຈັດ",d:"The number 17"},
+            {e:"Twenty",l:"ຊາວ",d:"The number 20"}
+          ],
+          flashcards:[
+            {p:"How do you say ສິບເອັດ in English?",h:"11",a:"Eleven"},
+            {p:"How do you say ສິບຫ້າ in English?",h:"15",a:"Fifteen"},
+            {p:"What is ຊາວ in English?",h:"20",a:"Twenty"}
+          ],
+          lesson:{
+            obj:"Students will count from 11 to 20 in English",
+            objLao:"ນັກຮຽນຈະນັບຈາກ 11 ຫາ 20 ໄດ້",
+            warmup:{dur:"5 min",act:"Quick review — count 1 to 10 together as fast as possible. Then tell student we are going further today!",actLao:"ທົບທວນ 1 ຫາ 10 ກ່ອນ ຈາກນັ້ນຕໍ່ 11 ຫາ 20",tip:"Connecting new learning to previously mastered content builds confidence. Always bridge from what they know."},
+            main:{dur:"20 min",desc:"Count objects to reach 11-20. Count 10 items already on the table, then add more one by one past 10.",script:"Teacher: 'We know One to Ten. Now Eleven!' [adds item 11]\nStudent: 'Eleven!'\nTeacher: 'Twelve!' [adds item 12]\nStudent: 'Twelve!'\nTeacher: 'See the pattern? Thirteen, Fourteen, Fifteen — they all have TEEN at the end!'"},
+            practice:{dur:"10 min",inst:"Random number quiz. Teacher says a number in Lao, student says it in English.",examples:["ສິບສາມ — Thirteen","ສິບຫ້າ — Fifteen","ຊາວ — Twenty"]},
+            speaking:["Count from 11 to 20 without stopping","How many students are in your school?","What is your house number?"],
+            hw:"Count everything you can at home — how many doors? Windows? Chairs? ນັບທຸກຢ່າງຢູ່ເຮືອນ.",
+            notes:"The -teen pattern is helpful. Point it out explicitly: thirTEEN, fourTEEN, fifTEEN. Students grasp patterns quickly once they see them."
+          }
+        },
+        {
+          id:"l2t3", name:"Shapes", nameLao:"ຮູບຮ່າງ", emoji:"🔷",
+          vocab:[
+            {e:"Circle",l:"ວົງກົມ",d:"Round shape like the sun"},
+            {e:"Square",l:"ສີ່ຫຼ່ຽມຈັດຕຸລັດ",d:"4 equal sides"},
+            {e:"Triangle",l:"ສາມແຈ",d:"3 sides and 3 corners"},
+            {e:"Rectangle",l:"ສີ່ຫຼ່ຽມ",d:"Like a door shape"},
+            {e:"Star",l:"ດາວ",d:"Has 5 points"},
+            {e:"Heart",l:"ຫົວໃຈ",d:"Symbol of love"},
+            {e:"Diamond",l:"ຮູບເພັດ",d:"Like a rotated square"},
+            {e:"Oval",l:"ຮູບໄຂ່",d:"Like a stretched circle"}
+          ],
+          flashcards:[
+            {p:"What is ວົງກົມ in English?",h:"ຮູບໝາກໂລ",a:"Circle"},
+            {p:"What is ສາມແຈ in English?",h:"3 ດ້ານ",a:"Triangle"},
+            {p:"What is ດາວ in English?",h:"ໃນທ້ອງຟ້າຄືນ",a:"Star"}
+          ],
+          lesson:{
+            obj:"Students will identify and draw shapes in English",
+            objLao:"ນັກຮຽນຈະຮູ້ຈັກ ແລະ ແຕ້ມຮູບຮ່າງໄດ້",
+            warmup:{dur:"5 min",act:"Draw shapes on paper without naming them. Ask student to name them in Lao. Then teach the English word.",actLao:"ແຕ້ມຮູບ ຖາມຊື່ເປັນພາສາລາວ ຈາກນັ້ນສອນພາສາອັງກິດ",tip:"Drawing together creates a collaborative, relaxed atmosphere that is ideal for young learners."},
+            main:{dur:"20 min",desc:"Draw each shape together. As you draw, say the English name. Count the sides together in English.",script:"Teacher: [draws circle] 'Circle! ວົງກົມ! A circle has no corners — it goes round and round!'\nStudent: 'Circle!'\nTeacher: [draws triangle] 'Triangle! ສາມແຈ! Count the sides — One, Two, Three!'"},
+            practice:{dur:"10 min",inst:"Teacher draws random shapes. Student names them in English as fast as possible.",examples:["[draws circle] — Circle!","[draws star] — Star!","[draws triangle] — Triangle!"]},
+            speaking:["Draw a circle and a triangle","What shape is the sun?","What shape is a door?"],
+            hw:"Find 3 shapes at home and say their English names. ຊອກ 3 ຮູບຮ່າງຢູ່ເຮືອນ.",
+            notes:"Connect shapes to real objects — circle is the sun, triangle is a mountain, rectangle is a door. Contextual association is far stronger than abstract memorization."
+          }
+        },
+        {
+          id:"l2t4", name:"My House", nameLao:"ເຮືອນຂອງຂ້ອຍ", emoji:"🏠",
+          vocab:[
+            {e:"House",l:"ເຮືອນ",d:"Where you live"},
+            {e:"Room",l:"ຫ້ອງ",d:"A section of a house"},
+            {e:"Kitchen",l:"ຫ້ອງຄົວ",d:"Where you cook food"},
+            {e:"Bedroom",l:"ຫ້ອງນອນ",d:"Where you sleep"},
+            {e:"Bathroom",l:"ຫ້ອງນ້ຳ",d:"Where you wash"},
+            {e:"Door",l:"ປະຕູ",d:"You open this to enter"},
+            {e:"Window",l:"ປ່ອງຢ້ຽມ",d:"Lets in light and air"},
+            {e:"Garden",l:"ສວນ",d:"Outside area with plants"}
+          ],
+          flashcards:[
+            {p:"What is ຫ້ອງຄົວ in English?",h:"ບ່ອນປຸງອາຫານ",a:"Kitchen"},
+            {p:"What is ຫ້ອງນອນ in English?",h:"ບ່ອນນອນ",a:"Bedroom"},
+            {p:"What is ເຮືອນ in English?",h:"ບ່ອນເຮົາອາໄສ",a:"House"}
+          ],
+          lesson:{
+            obj:"Students will describe their home in simple English",
+            objLao:"ນັກຮຽນຈະອະທິບາຍເຮືອນຂອງຕົນໄດ້",
+            warmup:{dur:"5 min",act:"Ask student to draw their house from memory. Then use the drawing to introduce English room vocabulary.",actLao:"ໃຫ້ນັກຮຽນແຕ້ມເຮືອນຕົນເອງ",tip:"Drawing their own house creates emotional investment in the vocabulary. It's their home — they know it well and want to talk about it."},
+            main:{dur:"20 min",desc:"Use the student's drawing to label each room in English. Practice sentences like 'I sleep in my bedroom' and 'We cook in the kitchen'.",script:"Teacher: [points to bedroom in drawing] 'This is your bedroom. ຫ້ອງນອນ. Bedroom! Say it!'\nStudent: 'Bedroom!'\nTeacher: 'Good! I sleep in my bedroom. ຂ້ອຍນອນໃນຫ້ອງນອນ. Now you say it!'"},
+            practice:{dur:"10 min",inst:"Fill in the blank sentences about the house.",examples:["I cook in the ___. (Kitchen)","I sleep in my ___. (Bedroom)","I wash in the ___. (Bathroom)"]},
+            speaking:["How many rooms are in your house?","Where do you sleep?","Describe your house in English"],
+            hw:"Draw your house and label every room in English. ແຕ້ມເຮືອນ ແລະ ຕິດປ້າຍຊື່ຫ້ອງ.",
+            notes:"House vocabulary is deeply personal and context-rich. Students who can describe their own home in English feel genuine communicative competence for the first time."
+          }
+        },
+        {
+          id:"l2t5", name:"Clothes", nameLao:"ເຄື່ອງນຸ່ງ", emoji:"👕",
+          vocab:[
+            {e:"Shirt",l:"ເສື້ອ",d:"Top clothing item"},
+            {e:"Pants",l:"ໂສ້ງ",d:"Leg clothing item"},
+            {e:"Shoes",l:"ເກີບ",d:"Worn on your feet"},
+            {e:"Hat",l:"ໝວກ",d:"Worn on your head"},
+            {e:"Dress",l:"ເດຣດ",d:"A girl's one-piece clothing"},
+            {e:"Socks",l:"ຖົງຕີນ",d:"Worn inside shoes"},
+            {e:"Jacket",l:"ເສື້ອກັນຫນາວ",d:"Warm outer clothing"},
+            {e:"Uniform",l:"ເຄື່ອງແບບ",d:"Clothes for school or work"}
+          ],
+          flashcards:[
+            {p:"What is ເສື້ອ in English?",h:"ນຸ່ງໃສ່ເທິງ",a:"Shirt"},
+            {p:"What is ເກີບ in English?",h:"ໃສ່ຕີນ",a:"Shoes"},
+            {p:"What is ໝວກ in English?",h:"ໃສ່ຫົວ",a:"Hat"}
+          ],
+          lesson:{
+            obj:"Students will name clothing items in English",
+            objLao:"ນັກຮຽນຈະຮຽນຊື່ເຄື່ອງນຸ່ງໃນພາສາອັງກິດ",
+            warmup:{dur:"5 min",act:"Teacher and student look at what they are wearing and describe each piece in Lao. Then introduce English words.",actLao:"ເບິ່ງເຄື່ອງນຸ່ງທີ່ໃສ່ຢູ່ ແລະ ອະທິບາຍ",tip:"Starting with what students are actually wearing is the most immediate and personal way to teach clothes vocabulary."},
+            main:{dur:"20 min",desc:"Point to clothing items student is wearing. Teach English name. Practice the sentence 'I am wearing a ___'",script:"Teacher: [points to student's shirt] 'Shirt! ເສື້ອ! I am wearing a shirt. ຂ້ອຍໃສ່ເສື້ອ.'\nStudent: 'Shirt! I am wearing a shirt!'\nTeacher: [points to shoes] 'Shoes! ເກີບ! Are you wearing shoes?'\nStudent: 'Yes! I am wearing shoes!'"},
+            practice:{dur:"10 min",inst:"Describe what you are wearing today using full sentences.",examples:["I am wearing a shirt","I am wearing shoes","I am wearing pants"]},
+            speaking:["What are you wearing today?","What color is your shirt?","What do you wear to school?"],
+            hw:"Tomorrow morning name each piece of clothing in English as you put it on. ໃສ່ເຄື່ອງ ແລະ ເວົ້າຊື່ພາສາອັງກິດ.",
+            notes:"School uniforms are common in Laos — use this as a consistent vocabulary reference point across multiple sessions."
+          }
+        },
+        {
+          id:"l2t6", name:"Days of the Week", nameLao:"ວັນໃນອາທິດ", emoji:"📅",
+          vocab:[
+            {e:"Monday",l:"ວັນຈັນ",d:"First day of the week"},
+            {e:"Tuesday",l:"ວັນອັງຄານ",d:"Second day"},
+            {e:"Wednesday",l:"ວັນພຸດ",d:"Middle of the week"},
+            {e:"Thursday",l:"ວັນພະຫັດ",d:"Fourth day"},
+            {e:"Friday",l:"ວັນສຸກ",d:"Last school day"},
+            {e:"Saturday",l:"ວັນເສົາ",d:"Weekend day"},
+            {e:"Sunday",l:"ວັນອາທິດ",d:"Day of rest"},
+            {e:"Weekend",l:"ທ້າຍອາທິດ",d:"Saturday and Sunday"}
+          ],
+          flashcards:[
+            {p:"What is ວັນຈັນ in English?",h:"ວັນທຳອິດຂອງອາທິດ",a:"Monday"},
+            {p:"What is ວັນສຸກ in English?",h:"ມື້ສຸດທ້າຍກ່ອນທ້າຍອາທິດ",a:"Friday"},
+            {p:"What is ວັນອາທິດ in English?",h:"ວັນສຸດທ້າຍຂອງອາທິດ",a:"Sunday"}
+          ],
+          lesson:{
+            obj:"Students will name all 7 days of the week in English",
+            objLao:"ນັກຮຽນຈະຮຽນຊື່ 7 ວັນຂອງອາທິດ",
+            warmup:{dur:"5 min",act:"Ask what day it is today in Lao. Write the Lao name and English name side by side.",actLao:"ຖາມວ່າມື້ນີ້ຫຍັງວັນ — ຂຽນທັງ 2 ພາສາ",tip:"Starting every session by stating the day in English creates a natural daily repetition ritual that reinforces the days of the week over time."},
+            main:{dur:"20 min",desc:"Teach days as a song or chant — Mon-Tue-Wed-Thu-Fri-Sat-Sun with a clap rhythm. Then connect each day to an activity.",script:"Teacher: 'Monday! ວັນຈັນ! Monday!'\nStudent: 'Monday!'\nTeacher: [clap clap] 'Monday — Tuesday — Wednesday!' [clap on each]\nStudent: [clapping along]\nTeacher: 'What do you do on Monday? ວັນຈັນເຈົ້າເຮັດຫຍັງ?'"},
+            practice:{dur:"10 min",inst:"Fill in the blank — What comes after Monday? Before Friday?",examples:["After Monday is ___ (Tuesday)","Before Friday is ___ (Thursday)","Today is ___"]},
+            speaking:["What day is today?","What is your favorite day of the week?","What do you do on Saturday?"],
+            hw:"Say today's day in English every morning this week. ເວົ້າຊື່ວັນໃນພາສາອັງກິດທຸກໆເຊົ້າ.",
+            notes:"Start every future lesson by asking 'What day is it today?' in English. This creates powerful consistent repetition with zero extra teaching effort."
+          }
+        },
+        {
+          id:"l2t7", name:"Weather", nameLao:"ສະພາບອາກາດ", emoji:"⛅",
+          vocab:[
+            {e:"Hot",l:"ຮ້ອນ",d:"High temperature"},
+            {e:"Cold",l:"ໜາວ",d:"Low temperature"},
+            {e:"Sunny",l:"ມີແດດ",d:"The sun is shining"},
+            {e:"Rainy",l:"ຝົນຕົກ",d:"Water falls from the sky"},
+            {e:"Cloudy",l:"ມີເມກ",d:"Sky is covered with clouds"},
+            {e:"Windy",l:"ລົມພັດ",d:"Strong air movement"},
+            {e:"Wet",l:"ເປ້ຍ",d:"Full of water"},
+            {e:"Dry",l:"ແຫ້ງ",d:"Without water"}
+          ],
+          flashcards:[
+            {p:"What is ຝົນຕົກ in English?",h:"ນ້ຳຕົກຈາກທ້ອງຟ້າ",a:"Rainy"},
+            {p:"What is ຮ້ອນ in English?",h:"ອາກາດຮ້ອນ",a:"Hot"},
+            {p:"What is ມີແດດ in English?",h:"ແດດສ່ອງ",a:"Sunny"}
+          ],
+          lesson:{
+            obj:"Students will describe the weather in English",
+            objLao:"ນັກຮຽນຈະອະທິບາຍສະພາບອາກາດໃນພາສາອັງກິດ",
+            warmup:{dur:"5 min",act:"Look outside together. Ask student to describe the weather in Lao. Then teach the English words for what they see.",actLao:"ເບິ່ງນອກປ່ອງຢ້ຽມ — ອະທິບາຍອາກາດ",tip:"Real weather outside the window is the best teaching tool. Never miss the opportunity to use the actual current weather in the lesson."},
+            main:{dur:"20 min",desc:"Teach weather words with body actions — Hot = fan yourself, Cold = shiver, Rainy = wiggle fingers like rain falling, Sunny = arms up like sun rays.",script:"Teacher: 'Hot! ຮ້ອນ! [fan self dramatically] So hot! Ahhh! Say it — Hot!'\nStudent: 'Hot!' [fans self]\nTeacher: 'Today is it hot or cold?'\nStudent: 'Hot!'"},
+            practice:{dur:"10 min",inst:"Teacher acts out a weather condition. Student guesses and says the English word.",examples:["[shivering] — Cold!","[wiggling fingers down] — Rainy!","[fanning self] — Hot!"]},
+            speaking:["What is the weather like today?","Do you like hot or cold weather?","What is the weather like in Laos in December?"],
+            hw:"Check the weather every day this week and say it in English. ກວດສະພາບອາກາດທຸກວັນ ແລະ ເວົ້າພາສາອັງກິດ.",
+            notes:"Laos has distinct wet and dry seasons. This makes weather vocabulary particularly relevant and easy to connect to students' real experience."
+          }
+        },
+        {
+          id:"l2t8", name:"Simple Sentences", nameLao:"ປະໂຫຍກງ່າຍໆ", emoji:"💬",
+          vocab:[
+            {e:"I like",l:"ຂ້ອຍຊອບ",d:"Express enjoyment"},
+            {e:"I don't like",l:"ຂ້ອຍບໍ່ຊອບ",d:"Express dislike"},
+            {e:"I want",l:"ຂ້ອຍຕ້ອງການ",d:"Express desire"},
+            {e:"I have",l:"ຂ້ອຍມີ",d:"Express possession"},
+            {e:"I see",l:"ຂ້ອຍເຫັນ",d:"Describe seeing something"},
+            {e:"I eat",l:"ຂ້ອຍກິນ",d:"Describe eating"},
+            {e:"I go",l:"ຂ້ອຍໄປ",d:"Describe going somewhere"},
+            {e:"I love",l:"ຂ້ອຍຮັກ",d:"Express deep liking"}
+          ],
+          flashcards:[
+            {p:"How do you say ຂ້ອຍຊອບ in English?",h:"ສະແດງຄວາມມັກ",a:"I like"},
+            {p:"How do you say ຂ້ອຍຕ້ອງການ in English?",h:"ຕ້ອງການບາງຢ່າງ",a:"I want"},
+            {p:"How do you say ຂ້ອຍມີ in English?",h:"ຄອງຄອງ",a:"I have"}
+          ],
+          lesson:{
+            obj:"Students will form simple I-sentences in English",
+            objLao:"ນັກຮຽນຈະສ້າງປະໂຫຍກງ່າຍໆດ້ວຍ I",
+            warmup:{dur:"5 min",act:"Point to things in the room and say 'I see a ___' in Lao. Show how easy it is to make a sentence just by adding 'I see' before a word.",actLao:"ຊີ້ໃສ່ສິ່ງຂອງ ແລະ ເວົ້າ 'ຂ້ອຍເຫັນ...' ເປັນລາວ",tip:"The I + verb + object structure is the foundation of English communication. Mastering this pattern unlocks thousands of possible sentences."},
+            main:{dur:"20 min",desc:"Teach the sentence pattern: I + word + object. Practice with vocabulary from previous lessons.",script:"Teacher: 'I like rice! ຂ້ອຍຊອບເຂົ້າ! I like + any food! Try it!'\nStudent: 'I like banana!'\nTeacher: 'Perfect! I have a pencil! ຂ້ອຍມີດິນສໍ! Now you!'\nStudent: 'I have a book!'"},
+            practice:{dur:"10 min",inst:"Complete sentences using the I + verb pattern with familiar vocabulary.",examples:["I like ___. (food, colors, animals)","I have a ___. (classroom objects)","I want a ___. (anything)"]},
+            speaking:["Make 3 sentences starting with I like","Make 3 sentences starting with I have","Make 1 sentence starting with I love"],
+            hw:"Write or say 5 sentences starting with I like, I have, or I want. ເຮັດ 5 ປະໂຫຍກ.",
+            notes:"This is a breakthrough lesson. When students realize they can make real sentences in English using patterns they know, confidence and motivation spike dramatically."
+          }
+        }
+      ]
+    },
+    {
+      id:3, title:"Level 3", grade:"Grade 2", age:"Age 7–9",
+      desc:"Simple conversations and daily life English",
+      descLao:"ການສົນທະນາງ່າຍໆ ແລະ ພາສາອັງກິດໃນຊີວິດປະຈຳວັນ",
+      langMix:"50% Lao support",
+      topics:[
+        {id:"l3t1",name:"Daily Routines",nameLao:"ກິດຈະວັດປະຈຳວັນ",emoji:"⏰",
+         vocab:[{e:"Wake up",l:"ຕື່ນນອນ",d:"Get out of bed"},{e:"Brush teeth",l:"ແປງຟັນ",d:"Clean your teeth"},{e:"Eat breakfast",l:"ກິນເຂົ້າເຊົ້າ",d:"Morning meal"},{e:"Go to school",l:"ໄປໂຮງຮຽນ",d:"Travel to school"},{e:"Study",l:"ຮຽນ",d:"Learn something"},{e:"Play",l:"ຫຼິ້ນ",d:"Have fun"},{e:"Eat dinner",l:"ກິນເຂົ້າແລງ",d:"Evening meal"},{e:"Sleep",l:"ນອນ",d:"Rest at night"}],
+         flashcards:[{p:"What is ຕື່ນນອນ in English?",h:"ໃນຕອນເຊົ້າ",a:"Wake up"},{p:"What is ໄປໂຮງຮຽນ in English?",h:"ທຸກມື້",a:"Go to school"},{p:"What is ນອນ in English?",h:"ໃນຕອນຄືນ",a:"Sleep"}],
+         lesson:{obj:"Students will describe their daily routine in English",objLao:"ອະທິບາຍກິດຈະວັດປະຈຳວັນ",warmup:{dur:"5 min",act:"Ask student to describe yesterday in Lao from morning to night",actLao:"ອະທິບາຍເມື່ອວານ",tip:"Daily routines are the most repeated conversations in any language — mastering this pays dividends forever."},main:{dur:"20 min",desc:"Build a timeline of the day together. For each time period teach the English activity phrase.",script:"Teacher: 'In the morning I wake up! ຕອນເຊົ້າ ຂ້ອຍຕື່ນນອນ! Say it!'\nStudent: 'I wake up!'\nTeacher: 'Then I brush my teeth! ຈາກນັ້ນຂ້ອຍແປງຟັນ!'"},practice:{dur:"10 min",inst:"Put daily activities in order from morning to night.",examples:["First I wake up","Then I eat breakfast","Finally I sleep"]},speaking:["What do you do every morning?","What time do you go to school?","What do you do after school?"],hw:"Write your daily routine in 5 English sentences.",notes:"Clock time can be introduced here — 'I wake up at 6 o'clock' extends this lesson naturally into telling time."}
+        },
+        {id:"l3t2",name:"Telling Time",nameLao:"ການບອກເວລາ",emoji:"🕐",
+         vocab:[{e:"What time is it?",l:"ຕອນນີ້ຈັກໂມງ?",d:"Ask for the time"},{e:"O'clock",l:"ໂມງ",d:"Exact hour"},{e:"Morning",l:"ຕອນເຊົ້າ",d:"AM time"},{e:"Afternoon",l:"ຕອນບ່າຍ",d:"PM time"},{e:"Evening",l:"ຕອນແລງ",d:"Late afternoon"},{e:"Night",l:"ຕອນຄືນ",d:"Dark hours"},{e:"Half past",l:"ເຄິ່ງໂມງ",d:"30 minutes"},{e:"Quarter to",l:"ສິບຫ້ານາທີກ່ອນ",d:"15 minutes before"}],
+         flashcards:[{p:"How do you ask ຕອນນີ້ຈັກໂມງ in English?",h:"ຖາມເວລາ",a:"What time is it?"},{p:"What is ຕອນເຊົ້າ in English?",h:"ກ່ອນທ່ຽງ",a:"Morning"},{p:"What does o'clock mean?",h:"ໂມງແທ້",a:"Exact hour, no minutes"}],
+         lesson:{obj:"Students will tell and ask for the time in English",objLao:"ບອກ ແລະ ຖາມເວລາໄດ້",warmup:{dur:"5 min",act:"Draw a clock face on paper and ask student to point to the current time",actLao:"ແຕ້ມໜ້າໂມງ ແລະ ຊີ້ເວລາ",tip:"A simple drawn clock is all you need. Physical clock hands that you can move make this even more effective."},main:{dur:"20 min",desc:"Teach the question 'What time is it?' and the answer pattern 'It is ___ o'clock'. Practice with 12 hours.",script:"Teacher: [draws clock at 3:00] 'What time is it?'\nStudent: 'It is three o'clock!'\nTeacher: 'Perfect! ຖືກ! What time do you wake up?'\nStudent: 'I wake up at six o'clock!'"},practice:{dur:"10 min",inst:"Teacher draws clock times. Student tells the time in English.",examples:["[clock at 7:00] — It is seven o'clock","[clock at 12:00] — It is twelve o'clock","[clock at 3:30] — It is half past three"]},speaking:["What time is it right now?","What time do you eat breakfast?","What time do you go to sleep?"],hw:"Check the time 5 times today and say it in English. ກວດເວລາ 5 ຄັ້ງ.",notes:"Connect to the daily routine lesson — 'I wake up at 6 o'clock, I go to school at 7 o'clock.' Integration of vocabulary is more powerful than isolated topics."}
+        },
+        {id:"l3t3",name:"Shopping",nameLao:"ການຊື້ຂອງ",emoji:"🛒",
+         vocab:[{e:"How much?",l:"ລາຄາເທົ່າໃດ?",d:"Ask the price"},{e:"Buy",l:"ຊື້",d:"Get something for money"},{e:"Sell",l:"ຂາຍ",d:"Give for money"},{e:"Cheap",l:"ຖືກ",d:"Low price"},{e:"Expensive",l:"ແພງ",d:"High price"},{e:"Market",l:"ຕະຫຼາດ",d:"Where you buy things"},{e:"Money",l:"ເງິນ",d:"Used to buy things"},{e:"Change",l:"ເງິນທອນ",d:"Money you get back"}],
+         flashcards:[{p:"How do you ask ລາຄາເທົ່າໃດ in English?",h:"ຢາກຮູ້ລາຄາ",a:"How much?"},{p:"What is ຕະຫຼາດ in English?",h:"ບ່ອນຊື້ຂາຍຂອງ",a:"Market"},{p:"What is ຖືກ in English?",h:"ລາຄາໜ້ອຍ",a:"Cheap"}],
+         lesson:{obj:"Students will handle simple shopping conversations in English",objLao:"ສົນທະນາການຊື້ຂາຍງ່າຍໆ",warmup:{dur:"5 min",act:"Role play — teacher sets up a pretend market with classroom objects as items for sale",actLao:"ຫຼິ້ນເປັນຕະຫຼາດ",tip:"Market role-play is highly motivating because it mimics a real daily situation Lao students experience regularly."},main:{dur:"20 min",desc:"Practice the shopping dialogue. Buyer asks price, seller responds, buyer decides.",script:"Teacher [seller]: 'Hello! Welcome!'\nStudent [buyer]: 'Hello! How much is this pencil?'\nTeacher: '5 kip please!'\nStudent: 'That is cheap! I will buy it. Thank you!'\nTeacher: 'Thank you! Goodbye!'"},practice:{dur:"10 min",inst:"Switch roles. Student plays seller. Teacher plays buyer with questions.",examples:["'How much is this?' — 'It is ___'","'Is it cheap?' — 'Yes it is cheap / No it is expensive'","'I will buy it. Thank you!'"]},speaking:["How much does rice cost at the market?","Do you like shopping?","What do you buy at the market?"],hw:"Next time you go to the market count how many things you can name in English.",notes:"Real money and real market situations make this lesson unforgettable. If possible use actual kip notes as props."}
+        },
+        {id:"l3t4",name:"School Life",nameLao:"ຊີວິດໂຮງຮຽນ",emoji:"🎒",
+         vocab:[{e:"Teacher",l:"ຄູ",d:"Person who teaches"},{e:"Student",l:"ນັກຮຽນ",d:"Person who learns"},{e:"Classroom",l:"ຫ້ອງຮຽນ",d:"Room where you study"},{e:"Lesson",l:"ບົດຮຽນ",d:"What you study"},{e:"Homework",l:"ການບ້ານ",d:"Work done at home"},{e:"Test",l:"ການທົດສອບ",d:"Questions to check learning"},{e:"Grade",l:"ຄະແນນ",d:"Score on your work"},{e:"Friends",l:"ໝູ່ເພື່ອນ",d:"People you like at school"}],
+         flashcards:[{p:"What is ຄູ in English?",h:"ຜູ້ສອນ",a:"Teacher"},{p:"What is ການບ້ານ in English?",h:"ເຮັດທີ່ເຮືອນ",a:"Homework"},{p:"What is ໝູ່ເພື່ອນ in English?",h:"ຄົນທີ່ທ່ານຮັກ",a:"Friends"}],
+         lesson:{obj:"Students will talk about their school experience in English",objLao:"ສົນທະນາກ່ຽວກັບໂຮງຮຽນ",warmup:{dur:"5 min",act:"Ask student to describe their school in Lao — how many students, teachers, classrooms",actLao:"ອະທິບາຍໂຮງຮຽນ",tip:"School is where your student spends most of their day — this vocabulary is immediately usable every single day."},main:{dur:"20 min",desc:"Practice sentences about school life. Who is your teacher? What subjects do you study? What is your favorite lesson?",script:"Teacher: 'What is your teacher's name?'\nStudent: 'My teacher's name is ___'\nTeacher: 'What is your favorite lesson? ວິຊາທີ່ຊອບ?'\nStudent: 'I like math / English / science!'"},practice:{dur:"10 min",inst:"Answer questions about school in full English sentences.",examples:["My teacher's name is ___","My favorite lesson is ___","I go to school at ___ o'clock"]},speaking:["Tell me about your school","How many students are in your class?","What do you do at break time?"],hw:"Write 5 sentences about your school in English.",notes:"This is excellent preparation for Track C students who may need to describe their education in job interviews or university applications later."}
+        },
+        {id:"l3t5",name:"Feelings",nameLao:"ຄວາມຮູ້ສຶກ",emoji:"😊",
+         vocab:[{e:"Happy",l:"ດີໃຈ",d:"Feeling good"},{e:"Sad",l:"ເສົ້າ",d:"Feeling bad"},{e:"Angry",l:"ໃຈຮ້າຍ",d:"Feeling mad"},{e:"Scared",l:"ຢ້ານ",d:"Feeling afraid"},{e:"Tired",l:"ເມື່ອຍ",d:"Need rest"},{e:"Excited",l:"ຕື່ນເຕັ້ນ",d:"Very happy about something"},{e:"Bored",l:"ເບື່ອ",d:"Nothing interesting"},{e:"Surprised",l:"ແປກໃຈ",d:"Did not expect something"}],
+         flashcards:[{p:"What is ດີໃຈ in English?",h:"ຮູ້ສຶກດີ",a:"Happy"},{p:"What is ເສົ້າ in English?",h:"ຮູ້ສຶກບໍ່ດີ",a:"Sad"},{p:"What is ຕື່ນເຕັ້ນ in English?",h:"ຮູ້ສຶກຢາກຮູ້ຢາກເຫັນ",a:"Excited"}],
+         lesson:{obj:"Students will express feelings and emotions in English",objLao:"ສະແດງຄວາມຮູ້ສຶກໃນພາສາອັງກິດ",warmup:{dur:"5 min",act:"Make emotion faces — teacher makes a face, student guesses in Lao, teacher teaches English word",actLao:"ຫຼິ້ນໜ້າຕາ — ທາຍ ແລະ ຮຽນຄຳ",tip:"Exaggerated facial expressions for emotions are memorable and create a positive, playful atmosphere."},main:{dur:"20 min",desc:"Teach emotion words with faces and scenarios. Ask 'How do you feel when...?' questions.",script:"Teacher: 'How do you feel when you eat your favorite food? ທ່ານຮູ້ສຶກແນວໃດ?'\nStudent: 'Happy!'\nTeacher: 'How do you feel when you have a lot of homework?'\nStudent: 'Tired! ຫຼືSad!'"},practice:{dur:"10 min",inst:"Complete sentences — I feel ___ when ___.",examples:["I feel happy when I play","I feel tired when I study a lot","I feel excited when it is the weekend"]},speaking:["How do you feel right now?","When do you feel happy?","When do you feel scared?"],hw:"Write down how you feel at 3 different times today in English.",notes:"Emotional vocabulary is deeply human and builds student-teacher rapport. When students can express how they feel in English they feel genuinely heard."}
+        },
+        {id:"l3t6",name:"Directions",nameLao:"ທິດທາງ",emoji:"🗺️",
+         vocab:[{e:"Left",l:"ຊ້າຍ",d:"Opposite of right"},{e:"Right",l:"ຂວາ",d:"Opposite of left"},{e:"Straight",l:"ກົງ",d:"No turning"},{e:"Turn",l:"ລ້ຽວ",d:"Change direction"},{e:"Near",l:"ໃກ້",d:"Not far away"},{e:"Far",l:"ໄກ",d:"Not near"},{e:"Next to",l:"ຢູ່ຖັດຈາກ",d:"Beside something"},{e:"Behind",l:"ຢູ່ຫລັງ",d:"At the back of"}],
+         flashcards:[{p:"What is ຊ້າຍ in English?",h:"ທາງຕ່າງ",a:"Left"},{p:"What is ກົງ in English?",h:"ບໍ່ຫັນ",a:"Straight"},{p:"What is ໃກ້ in English?",h:"ບໍ່ໄກ",a:"Near"}],
+         lesson:{obj:"Students will give and follow simple directions in English",objLao:"ໃຫ້ ແລະ ຕາມທິດທາງງ່າຍໆ",warmup:{dur:"5 min",act:"Play Simon Says with direction actions — 'Simon says turn left!'",actLao:"ຫຼິ້ນ Simon Says ດ້ວຍທິດທາງ",tip:"Physical movement while learning direction words creates strong body memory that makes these words stick."},main:{dur:"20 min",desc:"Walk around the room giving directions. 'Walk straight. Turn left. Stop. Turn right.' Student follows.",script:"Teacher: 'Walk straight! ກົງໄປ!'\nStudent: [walks straight]\nTeacher: 'Turn left! ລ້ຽວຊ້າຍ!'\nStudent: [turns left]\nTeacher: 'Now YOU give ME directions!'"},practice:{dur:"10 min",inst:"Give directions from door to window, or from desk to chair.",examples:["Go straight then turn left","It is next to the window","Walk right then stop"]},speaking:["How do you get from your house to school?","What is next to your house?","Is the market near or far from your home?"],hw:"Give someone at home directions in English.",notes:"Direction vocabulary is immediately practical for navigation. Connect to places the student knows — their home to school route."}
+        },
+        {id:"l3t7",name:"Health",nameLao:"ສຸຂະພາບ",emoji:"🏥",
+         vocab:[{e:"Sick",l:"ເຈັບ",d:"Not feeling well"},{e:"Doctor",l:"ໝໍ",d:"Person who helps sick people"},{e:"Medicine",l:"ຢາ",d:"Helps you get better"},{e:"Headache",l:"ປວດຫົວ",d:"Pain in your head"},{e:"Fever",l:"ໄຂ້",d:"High body temperature"},{e:"Stomach ache",l:"ປວດທ້ອງ",d:"Pain in stomach"},{e:"Rest",l:"ພັກຜ່ອນ",d:"Be quiet and recover"},{e:"Hospital",l:"ໂຮງໝໍ",d:"Place for sick people"}],
+         flashcards:[{p:"What is ເຈັບ in English?",h:"ບໍ່ສະບາຍ",a:"Sick"},{p:"What is ໝໍ in English?",h:"ຊ່ວຍຄົນເຈັບ",a:"Doctor"},{p:"What is ໄຂ້ in English?",h:"ອຸນຫະພູມສູງ",a:"Fever"}],
+         lesson:{obj:"Students will describe health problems in English",objLao:"ອະທິບາຍບັນຫາສຸຂະພາບ",warmup:{dur:"5 min",act:"Teacher pretends to be sick — acts out different ailments and student guesses in Lao",actLao:"ຄູຫຼິ້ນເປັນຄົນເຈັບ",tip:"Health vocabulary is potentially life-important. A student who can tell a doctor what is wrong in English has a real advantage."},main:{dur:"20 min",desc:"Teach the key sentence 'I feel sick. I have a ___ache.' Role play a doctor visit.",script:"Teacher [doctor]: 'Hello! How can I help you?'\nStudent [patient]: 'I feel sick. I have a headache.'\nTeacher: 'I see. Do you have a fever?'\nStudent: 'Yes I have a fever.'\nTeacher: 'Take this medicine and rest.'"},practice:{dur:"10 min",inst:"Describe symptoms using I have a ___ or I feel ___.",examples:["I have a headache","I feel sick","I need to see a doctor"]},speaking:["What do you do when you feel sick?","Have you ever been to a hospital?","How do you stay healthy?"],hw:"Learn to say your health problems in English.",notes:"Basic medical English is genuinely important for safety. This lesson has real-world life value beyond just language learning."}
+        },
+        {id:"l3t8",name:"Hobbies",nameLao:"ງານອະດິເລກ",emoji:"⚽",
+         vocab:[{e:"I like to",l:"ຂ້ອຍຊອບ",d:"Express a hobby"},{e:"Play football",l:"ຫຼິ້ນບານ",d:"Kick a ball sport"},{e:"Read",l:"ອ່ານ",d:"Look at books"},{e:"Cook",l:"ປຸງອາຫານ",d:"Make food"},{e:"Draw",l:"ແຕ້ມ",d:"Make pictures"},{e:"Sing",l:"ຮ້ອງເພງ",d:"Make music with voice"},{e:"Dance",l:"ເຕັ້ນ",d:"Move to music"},{e:"Swim",l:"ລອຍນ້ຳ",d:"Move through water"}],
+         flashcards:[{p:"What is ຫຼິ້ນບານ in English?",h:"ກິລາ",a:"Play football"},{p:"What is ອ່ານ in English?",h:"ເບິ່ງໜັງສື",a:"Read"},{p:"What is ລອຍນ້ຳ in English?",h:"ໃນນ້ຳ",a:"Swim"}],
+         lesson:{obj:"Students will talk about hobbies and free time activities",objLao:"ສົນທະນາກ່ຽວກັບກິດຈະກຳ",warmup:{dur:"5 min",act:"Ask student to mime their favorite hobby. Teacher guesses in Lao, then teaches English word.",actLao:"ສະແດງງານອະດິເລກ — ທາຍ ແລະ ຮຽນ",tip:"Hobbies are deeply personal. When language connects to something a student genuinely loves, motivation and retention both increase dramatically."},main:{dur:"20 min",desc:"Teach 'I like to ___' and 'I enjoy ___' sentences. Ask student about each hobby.",script:"Teacher: 'What do you like to do after school? ຫຼັງໂຮງຮຽນ?'\nStudent: 'I like to play football!'\nTeacher: 'Excellent! Do you swim? ລອຍນ້ຳບໍ?'\nStudent: 'Yes! I like to swim!'"},practice:{dur:"10 min",inst:"Make sentences about hobbies using I like to ___.",examples:["I like to play football","I enjoy reading books","On weekends I like to swim"]},speaking:["What are your hobbies?","How often do you play football?","What do you do on weekends?"],hw:"Write 5 sentences about your favorite hobbies.",notes:"Connect hobbies to the student's actual interests. A student who loves Muay Thai, for example — teach those specific vocabulary words."}
+        }
+      ]
+    },
+    {
+      id:4, title:"Level 4", grade:"Grade 3", age:"Age 8–10",
+      desc:"Expanding vocabulary and building conversation skills",
+      descLao:"ຂະຫຍາຍຄຳສັບ ແລະ ທັກສະການສົນທະນາ",langMix:"40% Lao support",
+      topics:[
+        {id:"l4t1",name:"Past Tense",nameLao:"ຄຳກິລິຍາໃນອະດີດ",emoji:"⏪",vocab:[{e:"Yesterday",l:"ມື້ວານ",d:"The day before today"},{e:"Last week",l:"ອາທິດແລ້ວ",d:"The week before"},{e:"Went",l:"ໄປແລ້ວ",d:"Past of 'go'"},{e:"Ate",l:"ກິນແລ້ວ",d:"Past of 'eat'"},{e:"Played",l:"ຫຼິ້ນແລ້ວ",d:"Past of 'play'"},{e:"Saw",l:"ເຫັນແລ້ວ",d:"Past of 'see'"},{e:"Had",l:"ມີແລ້ວ",d:"Past of 'have'"},{e:"Was",l:"ແມ່ນ/ຢູ່ (ໃນອະດີດ)",d:"Past of 'is/am'"}],flashcards:[{p:"What is the past tense of 'go'?",h:"ໄປ → ?",a:"Went"},{p:"What is the past tense of 'eat'?",h:"ກິນ → ?",a:"Ate"},{p:"What does 'yesterday' mean?",h:"ມື້ຜ່ານມາ",a:"The day before today"}],lesson:{obj:"Students will describe past events using simple past tense",objLao:"ອະທິບາຍເຫດການໃນອະດີດ",warmup:{dur:"5 min",act:"Ask what student did yesterday in Lao. Then teach English past tense versions.",actLao:"ຖາມກ່ຽວກັບມື້ວານ",tip:"Irregular past tenses are best learned through repetitive use in context, not memorization lists."},main:{dur:"20 min",desc:"Introduce past tense by telling a simple story about yesterday.",script:"Teacher: 'Yesterday I went to the market. I bought rice. I ate noodles. It was delicious! Now you — what did you do yesterday?'\nStudent: 'Yesterday I went to school. I ate rice. I played football.'"},practice:{dur:"10 min",inst:"Change present sentences to past tense.",examples:["I go → Yesterday I went","I eat → Yesterday I ate","I play → Yesterday I played"]},speaking:["What did you do yesterday?","Where did you go last weekend?","What did you eat for breakfast?"],hw:"Write 5 sentences about what you did yesterday.",notes:"The past tense is the gateway to storytelling in English. Once students can talk about the past, conversations become infinitely richer."}
+        },
+        {id:"l4t2",name:"Future Plans",nameLao:"ແຜນໃນອະນາຄົດ",emoji:"🔮",vocab:[{e:"Tomorrow",l:"ມື້ອື່ນ",d:"The day after today"},{e:"Next week",l:"ອາທິດໜ້າ",d:"The week after"},{e:"I will",l:"ຂ້ອຍຈະ",d:"Future intention"},{e:"I want to",l:"ຂ້ອຍຢາກ",d:"Desire for future"},{e:"I am going to",l:"ຂ້ອຍກຳລັງຈະ",d:"Plan for future"},{e:"Dream",l:"ຄວາມຝັນ",d:"What you hope for"},{e:"Plan",l:"ແຜນ",d:"What you will do"},{e:"Hope",l:"ຫວັງ",d:"Wish for something good"}],flashcards:[{p:"How do you say ຂ້ອຍຈະ in English?",h:"ອະນາຄົດ",a:"I will"},{p:"What does 'tomorrow' mean?",h:"ມື້ຮຸ່ງນີ້",a:"The day after today"},{p:"How do you say ຄວາມຝັນ in English?",h:"ສິ່ງທີ່ຢາກໄດ້",a:"Dream"}],lesson:{obj:"Students will talk about future plans and dreams",objLao:"ສົນທະນາກ່ຽວກັບແຜນ ແລະ ຄວາມຝັນ",warmup:{dur:"5 min",act:"Ask student what they want to be when they grow up in Lao. This leads naturally into future tense.",actLao:"ຢາກເປັນຫຍັງເມື່ອໂຕ",tip:"Dreams and aspirations are the most motivating content for any learner. Connect future tense to what they actually want."},main:{dur:"20 min",desc:"Teach I will, I want to, I am going to with personal plans.",script:"Teacher: 'Tomorrow I will study English. Next week I will go to the market. What will you do tomorrow?'\nStudent: 'Tomorrow I will play football!'\nTeacher: 'What do you want to be when you grow up?'\nStudent: 'I want to be a doctor!'"},practice:{dur:"10 min",inst:"Complete future sentences.",examples:["Tomorrow I will ___","Next year I want to ___","When I grow up I will be a ___"]},speaking:["What are your plans for tomorrow?","What do you want to be when you grow up?","Where do you want to travel?"],hw:"Write about your dreams for the future in 5 sentences.",notes:"Career vocabulary is highly motivating for older students. Doctor, teacher, engineer, pilot — teach these words as part of this lesson."}
+        },
+        {id:"l4t3",name:"Food and Cooking",nameLao:"ອາຫານ ແລະ ການປຸງ",emoji:"🍳",vocab:[{e:"Cook",l:"ປຸງອາຫານ",d:"Make food with heat"},{e:"Delicious",l:"ອ່ອຍ",d:"Very tasty"},{e:"Spicy",l:"ເຜັດ",d:"Hot taste"},{e:"Sweet",l:"ຫວານ",d:"Sugar taste"},{e:"Sour",l:"ສົ້ມ",d:"Lemon taste"},{e:"Recipe",l:"ສູດອາຫານ",d:"Instructions to make food"},{e:"Ingredients",l:"ສ່ວນປະກອບ",d:"Things you need to cook"},{e:"Hungry",l:"ຫິວ",d:"Wanting food"}],flashcards:[{p:"What is ອ່ອຍ in English?",h:"ກິນໄດ້ດີ",a:"Delicious"},{p:"What is ເຜັດ in English?",h:"ລາບ ແລະ ແຈ່ວ",a:"Spicy"},{p:"What is ຫິວ in English?",h:"ຕ້ອງການກິນ",a:"Hungry"}],lesson:{obj:"Students will describe food preferences and simple recipes",objLao:"ອະທິບາຍຄວາມມັກອາຫານ ແລະ ສູດ",warmup:{dur:"5 min",act:"Ask student to describe their favorite Lao dish in Lao. Then translate key words to English.",actLao:"ອະທິບາຍອາຫານທີ່ຊອບ",tip:"Laos has incredible food culture — sticky rice, som tum, laap. Teaching English words for beloved local dishes creates immediate connection."},main:{dur:"20 min",desc:"Teach taste adjectives and simple recipe language. Describe how to make a simple dish.",script:"Teacher: 'Sticky rice is delicious! ເຂົ້າໜຽວ ອ່ອຍ! Is it sweet or salty?'\nStudent: 'It is not sweet. It is... salty?'\nTeacher: 'Good! What about som tum? Is it spicy?'\nStudent: 'Yes! Very spicy!'"},practice:{dur:"10 min",inst:"Describe foods using taste adjectives.",examples:["Mango is sweet and sour","Chili is very spicy","Sticky rice is delicious"]},speaking:["What is your favorite Lao food?","How do you make sticky rice?","Do you like spicy food?"],hw:"Describe 3 foods you ate today using English taste words.",notes:"Food is universal but Lao cuisine is specific and proud. Honoring local food culture while teaching English creates a positive, non-colonial learning atmosphere."}
+        },
+        {id:"l4t4",name:"Transportation",nameLao:"ການຂົນສົ່ງ",emoji:"🚌",vocab:[{e:"Bus",l:"ລົດເມ",d:"Large public vehicle"},{e:"Motorbike",l:"ລົດຈັກ",d:"Two-wheeled motor vehicle"},{e:"Bicycle",l:"ລົດຖີບ",d:"Two-wheeled pedal vehicle"},{e:"Boat",l:"ເຮືອ",d:"Vehicle on water"},{e:"Walk",l:"걷다걷다/걸어서",d:"Travel on foot"},{e:"Drive",l:"ຂັບ",d:"Control a vehicle"},{e:"Ride",l:"ຂີ່",d:"Travel on animal or vehicle"},{e:"Travel",l:"ທ່ອງທ່ຽວ",d:"Go somewhere"}],flashcards:[{p:"What is ລົດຈັກ in English?",h:"ສອງລໍ້",a:"Motorbike"},{p:"What is ເຮືອ in English?",h:"ໃນນ້ຳ",a:"Boat"},{p:"What is ຂັບ in English?",h:"ຄວບຄຸມລົດ",a:"Drive"}],lesson:{obj:"Students will describe transportation and how they travel",objLao:"ອະທິບາຍການເດີນທາງ",warmup:{dur:"5 min",act:"Ask how student came to the lesson today. Teach the English transport word.",actLao:"ຖາມມາຮອດແນວໃດ",tip:"In Laos motorbikes are the dominant transport. Starting with the most common real transport makes this immediately relevant."},main:{dur:"20 min",desc:"Teach transport words and how to describe how you travel. 'I go to school by ___'",script:"Teacher: 'How do you go to school? ໄປໂຮງຮຽນຍ່າງໃດ?'\nStudent: 'I ride a motorbike!'\nTeacher: 'I go to school by motorbike. Say it!'\nStudent: 'I go to school by motorbike!'"},practice:{dur:"10 min",inst:"Complete transportation sentences.",examples:["I go to school by ___","My family has a ___","I want to travel by ___"]},speaking:["How do you come to school?","Have you ever been on a boat?","Do you want to travel by plane one day?"],hw:"Ask your family how they travel to work and tell me next lesson.",notes:"Mekong River boats are iconic in Laos. Connecting to the Mekong when teaching boat vocabulary is culturally resonant and memorable."}
+        },
+        {id:"l4t5",name:"Nature",nameLao:"ທຳມະຊາດ",emoji:"🌿",vocab:[{e:"River",l:"ແມ່ນ້ຳ",d:"Large flowing water"},{e:"Mountain",l:"ພູ",d:"High land"},{e:"Forest",l:"ປ່າ",d:"Many trees together"},{e:"Flower",l:"ດອກໄມ້",d:"Colorful plant part"},{e:"Tree",l:"ຕົ້ນໄມ້",d:"Large plant with trunk"},{e:"Rain",l:"ຝົນ",d:"Water from clouds"},{e:"Sun",l:"ດວງຕາເວັນ",d:"The star that gives light"},{e:"Sky",l:"ທ້ອງຟ້າ",d:"Above the earth"}],flashcards:[{p:"What is ແມ່ນ້ຳ in English?",h:"ນ້ຳໄຫຼ",a:"River"},{p:"What is ປ່າ in English?",h:"ຕົ້ນໄມ້ຫຼາຍ",a:"Forest"},{p:"What is ດວງຕາເວັນ in English?",h:"ໃຫ້ແສງ",a:"Sun"}],lesson:{obj:"Students will describe nature and environment in English",objLao:"ອະທິບາຍທຳມະຊາດ",warmup:{dur:"5 min",act:"Look outside together and name everything you can see in nature in Lao, then English",actLao:"ເບິ່ງທຳມະຊາດນອກ",tip:"Laos is one of the most naturally beautiful countries in Southeast Asia. Students have rich nature experience to draw from."},main:{dur:"20 min",desc:"Teach nature words using what is visible outside. Describe the local environment.",script:"Teacher: 'Laos has beautiful nature! What rivers do you know?'\nStudent: 'Mekong!'\nTeacher: 'The Mekong River! ແມ່ນ້ຳຂອງ! It is a very big river! Describe it in English!'"},practice:{dur:"10 min",inst:"Describe the local environment using nature vocabulary.",examples:["The Mekong is a big river","There are many trees in Laos","The sky is blue today"]},speaking:["What nature can you see near your home?","Have you been to the mountains?","Is there a river near your town?"],hw:"Write 5 sentences describing nature near your home.",notes:"Laos's natural environment — Mekong, mountains, forests — is a point of national pride. Connecting English vocabulary to beloved landscapes builds emotional investment."}
+        },
+        {id:"l4t6",name:"Jobs",nameLao:"ອາຊີບ",emoji:"👨‍⚕️",vocab:[{e:"Doctor",l:"ໝໍ",d:"Treats sick people"},{e:"Teacher",l:"ຄູ",d:"Educates students"},{e:"Farmer",l:"ຊາວນາ",d:"Grows food"},{e:"Engineer",l:"ວິສະວະກອນ",d:"Designs and builds things"},{e:"Nurse",l:"ນາງພະຍາບານ",d:"Cares for sick people"},{e:"Driver",l:"ຄົນຂັບ",d:"Drives vehicles"},{e:"Cook",l:"ພໍ່ຄົວ",d:"Makes food professionally"},{e:"Soldier",l:"ທະຫານ",d:"Protects the country"}],flashcards:[{p:"What is ຊາວນາ in English?",h:"ປູກເຂົ້າ",a:"Farmer"},{p:"What is ວິສະວະກອນ in English?",h:"ອອກແບບ ແລະ ສ້າງ",a:"Engineer"},{p:"What is ນາງພະຍາບານ in English?",h:"ຊ່ວຍໝໍ",a:"Nurse"}],lesson:{obj:"Students will name jobs and describe what people do",objLao:"ຮຽນຊື່ອາຊີບ ແລະ ອະທິບາຍ",warmup:{dur:"5 min",act:"Ask student what jobs their family members do. Teach English words.",actLao:"ຖາມວ່າຄອບຄົວເຮັດອາຊີບຫຍັງ",tip:"Job vocabulary connects directly to students' aspirations. Always ask what they want to be — it creates powerful motivation."},main:{dur:"20 min",desc:"Teach job words and the sentences 'A ___ works in a ___' and 'A ___ helps people by ___'",script:"Teacher: 'A doctor works in a hospital! A farmer works on a farm! What does a teacher do?'\nStudent: 'A teacher works in a school!'\nTeacher: 'A teacher helps people by teaching! What do you want to be?'"},practice:{dur:"10 min",inst:"Complete sentences about jobs.",examples:["A doctor works in a ___","A farmer grows ___","I want to be a ___ because ___"]},speaking:["What do you want to be when you grow up?","What does your father/mother do?","What job is important in Laos?"],hw:"Interview a family member about their job and write 3 English sentences.",notes:"Farming, government, military and teaching are the most common careers in Laos. Acknowledge these with respect while also exposing students to a wider range of possibilities."}
+        },
+        {id:"l4t7",name:"Describing People",nameLao:"ການອະທິບາຍຄົນ",emoji:"👤",vocab:[{e:"Tall",l:"ສູງ",d:"Long height"},{e:"Short",l:"ຕ່ຳ",d:"Not tall"},{e:"Young",l:"ໜຸ່ມ",d:"Not old"},{e:"Old",l:"ແກ່",d:"Many years"},{e:"Thin",l:"ຜອມ",d:"Not fat"},{e:"Strong",l:"ແຂງແຮງ",d:"Has power"},{e:"Friendly",l:"ເປັນກັນເອງ",d:"Easy to talk to"},{e:"Smart",l:"ສະຫຼາດ",d:"Good at learning"}],flashcards:[{p:"What is ສູງ in English?",h:"ຄວາມສູງ",a:"Tall"},{p:"What is ສະຫຼາດ in English?",h:"ຮຽນເກັ່ງ",a:"Smart"},{p:"What is ເປັນກັນເອງ in English?",h:"ລົມງ່າຍ",a:"Friendly"}],lesson:{obj:"Students will describe people's appearance and personality",objLao:"ອະທິບາຍລັກສະນະ ແລະ ບຸກຄະລິກ",warmup:{dur:"5 min",act:"Describe the teacher using Lao adjectives. Teacher teaches English equivalents.",actLao:"ອະທິບາຍຄູ — ຮຽນຄຳຂະຫຍາຍ",tip:"Students love describing their teacher. It creates a fun, engaging energy and practices observation skills."},main:{dur:"20 min",desc:"Teach descriptive adjectives. Build sentences 'My friend is ___' and 'She/he looks ___'",script:"Teacher: 'Describe your best friend! ອະທິບາຍໝູ່ດີທີ່ສຸດ!'\nStudent: 'He is tall and friendly!'\nTeacher: 'Great! Is he smart?'\nStudent: 'Yes! He is very smart!'"},practice:{dur:"10 min",inst:"Describe a family member or friend using 3 adjectives.",examples:["My mother is kind and smart","My friend is tall and funny","My teacher is friendly and helpful"]},speaking:["Describe yourself in English","Describe your best friend","What do you look like?"],hw:"Write a description of your favorite family member.",notes:"Be culturally sensitive about body-related descriptions. In Lao culture commenting on weight is more normalised but always keep the classroom positive and affirming."}
+        },
+        {id:"l4t8",name:"Stories",nameLao:"ເລື່ອງເລົ່າ",emoji:"📖",vocab:[{e:"Once upon a time",l:"ໃນໄລຍະໜຶ່ງ",d:"How stories begin"},{e:"Then",l:"ຈາກນັ້ນ",d:"What happened next"},{e:"Finally",l:"ໃນທີ່ສຸດ",d:"The end of the story"},{e:"Character",l:"ຕົວລະຄອນ",d:"Person in a story"},{e:"Hero",l:"ວິລະຊົນ",d:"The good person"},{e:"Problem",l:"ບັນຫາ",d:"Something difficult"},{e:"Solve",l:"ແກ້ໄຂ",d:"Find an answer"},{e:"Happy ending",l:"ຈົບດີ",d:"Everything works out"}],flashcards:[{p:"How do stories begin in English?",h:"ໃນໄລຍະໜຶ່ງ...",a:"Once upon a time"},{p:"What is ວິລະຊົນ in English?",h:"ຄົນດີ",a:"Hero"},{p:"What is ໃນທີ່ສຸດ in English?",h:"ຈົບ",a:"Finally"}],lesson:{obj:"Students will tell a simple story in English using sequencing words",objLao:"ເລົ່າເລື່ອງງ່າຍໆ",warmup:{dur:"5 min",act:"Ask student to tell a story they know from Laos in Lao. Note the structure — beginning, middle, end.",actLao:"ເລົ່ານິທານລາວ",tip:"Laos has a rich oral storytelling tradition. Connecting English storytelling to local narrative tradition is powerful."},main:{dur:"20 min",desc:"Tell a simple English story together. Use sequencing words — once upon a time, then, finally.",script:"Teacher: 'Once upon a time there was a boy in Laos. Then he went to the forest. He saw an elephant! Finally he went home and told his family. The end! Now you tell a story!'"},practice:{dur:"10 min",inst:"Tell a 3-sentence story using Once upon a time, Then, Finally.",examples:["Once upon a time there was a girl...","Then she went to the market...","Finally she ate delicious food. The End!"]},speaking:["Tell me a story from your village","Who is your favorite story character?","What happened in your favorite story?"],hw:"Write a 5-sentence story about anything.",notes:"Storytelling is the pinnacle of language use — it requires vocabulary, grammar, sequencing and creativity all at once. Students who can tell stories in English are genuinely fluent at a functional level."}
+        }
+      ]
+    },
+    {
+      id:5, title:"Level 5", grade:"Grade 4", age:"Age 9–11",
+      desc:"Conversations, opinions and reading fundamentals",
+      descLao:"ການສົນທະນາ, ຄວາມຄິດເຫັນ ແລະ ການອ່ານ",langMix:"30% Lao support",
+      topics:[
+        {id:"l5t1",name:"Giving Opinions",nameLao:"ການສະແດງຄວາມຄິດເຫັນ",emoji:"💭",vocab:[{e:"I think",l:"ຂ້ອຍຄິດວ່າ",d:"Introduce an opinion"},{e:"I believe",l:"ຂ້ອຍເຊື່ອວ່າ",d:"Strong opinion"},{e:"In my opinion",l:"ໃນຄວາມຄິດຂ້ອຍ",d:"Formal opinion phrase"},{e:"I agree",l:"ຂ້ອຍເຫັນດີ",d:"Same opinion"},{e:"I disagree",l:"ຂ້ອຍບໍ່ເຫັນດີ",d:"Different opinion"},{e:"Maybe",l:"ບາງທີ",d:"Not sure"},{e:"Definitely",l:"ແນ່ນອນ",d:"Very sure"},{e:"Interesting",l:"ໜ້າສົນໃຈ",d:"Catches attention"}],flashcards:[{p:"How do you say ຂ້ອຍຄິດວ່າ in English?",h:"ສະແດງຄວາມຄິດ",a:"I think"},{p:"How do you say ຂ້ອຍເຫັນດີ in English?",h:"ເຫັນດີ",a:"I agree"},{p:"What is ໃນຄວາມຄິດຂ້ອຍ in English?",h:"ຄວາມຄິດຂ້ອຍ",a:"In my opinion"}],lesson:{obj:"Students will express opinions and agree/disagree in English",objLao:"ສະແດງຄວາມຄິດ ແລະ ເຫັນດີ/ບໍ່ເຫັນດີ",warmup:{dur:"5 min",act:"Ask a controversial question — Is football better than swimming? Student gives opinion in Lao. Teach English equivalents.",actLao:"ຖາມຄຳຖາມ — ຮຽນສະແດງຄວາມຄິດ",tip:"Opinion language is essential for advanced English. Students who can express what they think are capable of real communication."},main:{dur:"20 min",desc:"Teach opinion phrases and practice a simple debate on a fun topic.",script:"Teacher: 'Is football better than basketball? What do you think?'\nStudent: 'I think football is better because it is exciting!'\nTeacher: 'Interesting! I disagree. I think basketball is faster!'\nStudent: 'In my opinion football is the best sport!'"},practice:{dur:"10 min",inst:"Express opinions on 3 different topics.",examples:["I think English is important because ___","In my opinion Laos is beautiful because ___","I agree that education is important"]},speaking:["What do you think about learning English?","In your opinion what is the best food?","Do you agree that football is exciting?"],hw:"Write your opinion on 2 topics — school and sports.",notes:"Debate and discussion are culturally less common in traditional Lao classrooms. Gently encourage students to voice personal opinions — this skill is highly valued in international contexts."}
+        },
+        {id:"l5t2",name:"Reading Comprehension",nameLao:"ຄວາມເຂົ້າໃຈໃນການອ່ານ",emoji:"📚",vocab:[{e:"Paragraph",l:"ຕອນ",d:"A group of sentences"},{e:"Main idea",l:"ແນວຄວາມຄິດຫຼັກ",d:"The most important point"},{e:"Detail",l:"ລາຍລະອຽດ",d:"Small piece of information"},{e:"Vocabulary",l:"ຄຳສັບ",d:"Words and their meanings"},{e:"Summarize",l:"ສະຫຼຸບ",d:"Tell the main points briefly"},{e:"Understand",l:"ເຂົ້າໃຈ",d:"Know the meaning"},{e:"Question",l:"ຄຳຖາມ",d:"Something you ask"},{e:"Answer",l:"ຄຳຕອບ",d:"Response to a question"}],flashcards:[{p:"What is ຄຳສັບ in English?",h:"ຄຳທີ່ຮຽນ",a:"Vocabulary"},{p:"What is ສະຫຼຸບ in English?",h:"ຫຍໍ້ໃຈຄວາມ",a:"Summarize"},{p:"What is ແນວຄວາມຄິດຫຼັກ in English?",h:"ສ່ວນສຳຄັນທີ່ສຸດ",a:"Main idea"}],lesson:{obj:"Students will read a short English paragraph and answer questions",objLao:"ອ່ານ ແລະ ຕອບຄຳຖາມ",warmup:{dur:"5 min",act:"Read one simple English sentence out loud together. Student explains what they understood.",actLao:"ອ່ານ ແລະ ອະທິບາຍ",tip:"Short successful reading experiences build confidence. Always start with text that is slightly below the student's level to ensure success."},main:{dur:"25 min",desc:"Read a short paragraph about Laos together. Answer who, what, where, when questions.",script:"[Read together] 'Laos is a beautiful country in Southeast Asia. The Mekong River runs through Laos. Many people farm rice. The capital city is Vientiane.'\nTeacher: 'Where is Laos?'\nStudent: 'In Southeast Asia!'\nTeacher: 'What river is in Laos?'\nStudent: 'The Mekong River!'"},practice:{dur:"10 min",inst:"Answer comprehension questions about the paragraph.",examples:["What is the capital of Laos?","What do many people do in Laos?","Where does the Mekong River flow?"]},speaking:["Tell me 3 things from the paragraph","What new words did you learn?","Can you summarize the paragraph in one sentence?"],hw:"Read the paragraph 3 times tonight. Write 2 questions about it.",notes:"Using Laos-specific reading content is far more engaging than generic English texts. Students are reading about something they know and care about."}
+        },
+        {id:"l5t3",name:"Letter Writing",nameLao:"ການຂຽນຈົດໝາຍ",emoji:"✉️",vocab:[{e:"Dear",l:"ຮຽນ",d:"How to start a letter"},{e:"Sincerely",l:"ດ້ວຍຄວາມນັບຖື",d:"How to end formally"},{e:"Yours truly",l:"ດ້ວຍຄວາມຈິງໃຈ",d:"Friendly ending"},{e:"Paragraph",l:"ຕອນ",d:"Section of writing"},{e:"Introduction",l:"ການແນະນຳ",d:"Beginning of writing"},{e:"Conclusion",l:"ການສະຫຼຸບ",d:"End of writing"},{e:"Date",l:"ວັນທີ",d:"When something was written"},{e:"Greeting",l:"ຄຳທັກທາຍ",d:"Opening words"}],flashcards:[{p:"How do you start a letter in English?",h:"ຕົ້ນຈົດໝາຍ",a:"Dear ___"},{p:"What is ດ້ວຍຄວາມນັບຖື in English?",h:"ຈົບຈົດໝາຍທາງການ",a:"Sincerely"},{p:"What is ວັນທີ in English?",h:"ວັນເດືອນປີ",a:"Date"}],lesson:{obj:"Students will write a simple friendly letter in English",objLao:"ຂຽນຈົດໝາຍງ່າຍໆ",warmup:{dur:"5 min",act:"Ask if student has ever received or sent a letter. Discuss what letters are used for.",actLao:"ໄດ້ຮັບ ຫຼື ສົ່ງຈົດໝາຍບໍ?",tip:"Email and messaging have replaced letters but formal writing structure remains essential for professional English."},main:{dur:"25 min",desc:"Teach the structure of a friendly letter. Write one together to an imaginary friend.",script:"Teacher: 'Let's write a letter to a friend in another country! Start with Dear [Name],'\nStudent: 'Dear Tom,'\nTeacher: 'Now introduce yourself — My name is ___, I am from Laos.'\nStudent: [writes introduction]\nTeacher: 'Tell them something about your life. Then end with Yours truly, [Name].'"},practice:{dur:"10 min",inst:"Complete the letter framework.",examples:["Dear ___,","My name is ___ and I am from ___","My favorite hobby is ___","Yours truly, ___"]},speaking:["Who would you like to write a letter to?","What would you tell a friend in another country about Laos?","What questions would you ask a pen pal?"],hw:"Finish the letter and bring it next lesson.",notes:"Pen pal programs — connecting Lao students with English speakers abroad — are highly motivating and can be set up through organizations like Global Penfriends or InterPals."}
+        },
+        {id:"l5t4",name:"Asking Questions",nameLao:"ການຖາມຄຳຖາມ",emoji:"❓",vocab:[{e:"Who",l:"ໃຜ",d:"Ask about a person"},{e:"What",l:"ຫຍັງ",d:"Ask about a thing"},{e:"Where",l:"ໃສ",d:"Ask about a place"},{e:"When",l:"ເວລາໃດ",d:"Ask about time"},{e:"Why",l:"ເປັນຫຍັງ",d:"Ask for a reason"},{e:"How",l:"ແນວໃດ",d:"Ask about method"},{e:"How much",l:"ເທົ່າໃດ",d:"Ask about quantity"},{e:"How many",l:"ຈັກ",d:"Ask about number"}],flashcards:[{p:"Which question word asks about a place?",h:"ບ່ອນ",a:"Where"},{p:"Which question word asks for a reason?",h:"ສາເຫດ",a:"Why"},{p:"What is ໃຜ in English?",h:"ຖາມຄົນ",a:"Who"}],lesson:{obj:"Students will form questions using all WH question words",objLao:"ສ້າງຄຳຖາມດ້ວຍຄຳຖາມ WH ທັງໝົດ",warmup:{dur:"5 min",act:"Play 20 questions — teacher thinks of an animal. Student asks yes/no questions to guess.",actLao:"ທາຍສິ່ງຂອງດ້ວຍຄຳຖາມ",tip:"Question formation is one of the hardest English skills for Asian language speakers because question structure is very different in Lao."},main:{dur:"20 min",desc:"Teach each WH word with an example question. Practice the structure Question Word + do/does/is/are + subject.",script:"Teacher: 'WHO is your teacher? ໃຜ — person!'\nStudent: 'My teacher is ___!'\nTeacher: 'WHERE do you live? ໃສ — place!'\nStudent: 'I live in ___!'"},practice:{dur:"10 min",inst:"Write a question using each WH word.",examples:["Who is your best friend?","Where do you live?","Why do you study English?"]},speaking:["Ask me 5 questions using WH words","Why do you think English is important?","Where do you want to travel?"],hw:"Write 7 questions — one for each WH word.",notes:"The ability to ask good questions is a mark of conversational confidence. Students who ask questions are genuinely engaged with English communication."}
+        },
+        {id:"l5t5",name:"Comparing Things",nameLao:"ການປຽບທຽບ",emoji:"⚖️",vocab:[{e:"Bigger than",l:"ໃຫຍ່ກວ່າ",d:"More large"},{e:"Smaller than",l:"ນ້ອຍກວ່າ",d:"Less large"},{e:"Better than",l:"ດີກວ່າ",d:"More good"},{e:"More",l:"ຫຼາຍກວ່າ",d:"Greater amount"},{e:"Less",l:"ໜ້ອຍກວ່າ",d:"Smaller amount"},{e:"Same as",l:"ເທົ່າກັນກັບ",d:"Equal"},{e:"Different from",l:"ຕ່າງຈາກ",d:"Not the same"},{e:"The best",l:"ດີທີ່ສຸດ",d:"Better than all"}],flashcards:[{p:"How do you say ໃຫຍ່ກວ່າ in English?",h:"ຂະໜາດໃຫຍ່ກວ່າ",a:"Bigger than"},{p:"How do you say ດີທີ່ສຸດ in English?",h:"ດີທີ່ສຸດທຸກຢ່າງ",a:"The best"},{p:"What is ເທົ່າກັນກັບ in English?",h:"ຄືກັນ",a:"Same as"}],lesson:{obj:"Students will compare things using comparative and superlative forms",objLao:"ປຽບທຽບສິ່ງຂອງ",warmup:{dur:"5 min",act:"Compare two objects in the room — which pencil is longer?",actLao:"ປຽບທຽບສິ່ງຂອງໃນຫ້ອງ",tip:"Physical comparison with real objects makes abstract grammar concepts concrete and immediately understandable."},main:{dur:"20 min",desc:"Teach er/est pattern and more/most pattern. Practice comparing local things.",script:"Teacher: 'The elephant is bigger than the dog! Bigger — add ER! Big + ger!'\nStudent: 'The mountain is taller than the house!'\nTeacher: 'The Mekong is the longest river in Laos! Longest — add EST!'"},practice:{dur:"10 min",inst:"Compare pairs of things using bigger/smaller/better than.",examples:["A car is faster than a bicycle","English is harder than Lao","Football is more exciting than chess"]},speaking:["Which is bigger — Vietnam or Laos?","What is the best food in Laos?","Compare two animals using English"],hw:"Write 5 comparison sentences about things you know.",notes:"Comparatives and superlatives unlock a huge range of conversational topics. Master these and students can discuss almost any subject."}
+        },
+        {id:"l5t6",name:"Current Events",nameLao:"ເຫດການປະຈຸບັນ",emoji:"📰",vocab:[{e:"News",l:"ຂ່າວ",d:"Information about events"},{e:"Country",l:"ປະເທດ",d:"Nation with its own government"},{e:"World",l:"ໂລກ",d:"The whole earth"},{e:"Important",l:"ສຳຄັນ",d:"Of great value"},{e:"Event",l:"ເຫດການ",d:"Something that happens"},{e:"Report",l:"ລາຍງານ",d:"Tell about facts"},{e:"Happen",l:"ເກີດຂຶ້ນ",d:"Take place"},{e:"Explain",l:"ອະທິບາຍ",d:"Make clear"}],flashcards:[{p:"What is ຂ່າວ in English?",h:"ທີວີ ຫຼື ວິທະຍຸ",a:"News"},{p:"What is ໂລກ in English?",h:"ທຸກປະເທດ",a:"World"},{p:"What is ສຳຄັນ in English?",h:"ຕ້ອງໃສ່ໃຈ",a:"Important"}],lesson:{obj:"Students will discuss simple current events in English",objLao:"ສົນທະນາເຫດການໃນ English",warmup:{dur:"5 min",act:"Ask what happened in the student's life or community this week in Lao",actLao:"ຫຍັງເກີດຂຶ້ນອາທິດນີ້?",tip:"Connecting to real current events makes English feel like a living language, not just a school subject."},main:{dur:"20 min",desc:"Discuss a simple recent event — a festival, a sports result, something local. Use news vocabulary.",script:"Teacher: 'What happened in Laos this week? ເກີດຫຍັງຂຶ້ນ?'\nStudent: 'There was a festival in our village!'\nTeacher: 'Tell me about it in English — what happened? When? Where?'\nStudent: 'The festival happened on Saturday in the village.'"},practice:{dur:"10 min",inst:"Describe a recent event using who/what/when/where.",examples:["The [event] happened on [day]","It was [adjective] because ___","I think it is important because ___"]},speaking:["What important thing happened in Laos recently?","Tell me about a festival you attended","What news did you hear this week?"],hw:"Watch or listen to news and tell me one story next lesson.",notes:"This lesson works best when connected to real, recent events the student experienced. National celebrations like Boun Pi Mai are excellent material."}
+        },
+        {id:"l5t7",name:"Technology",nameLao:"ເທັກໂນໂລຊີ",emoji:"📱",vocab:[{e:"Phone",l:"ໂທລະສັບ",d:"Device for calling"},{e:"Internet",l:"ອິນເຕີເນັດ",d:"Global computer network"},{e:"Computer",l:"ຄອມພິວເຕີ",d:"Electronic device"},{e:"App",l:"ແອັບ",d:"Software program"},{e:"Video",l:"ວິດີໂອ",d:"Moving pictures"},{e:"Message",l:"ຂໍ້ຄວາມ",d:"Text communication"},{e:"Search",l:"ຄົ້ນຫາ",d:"Look for information"},{e:"Download",l:"ດາວໂຫຼດ",d:"Save from internet"}],flashcards:[{p:"What is ອິນເຕີເນັດ in English?",h:"ເຊື່ອມຕໍ່ໂລກ",a:"Internet"},{p:"What is ຂໍ້ຄວາມ in English?",h:"ສົ່ງຜ່ານໂທລະສັບ",a:"Message"},{p:"What is ຄົ້ນຫາ in English?",h:"ຊອກຫາຂໍ້ມູນ",a:"Search"}],lesson:{obj:"Students will talk about technology and how they use it",objLao:"ສົນທະນາກ່ຽວກັບເທັກໂນໂລຊີ",warmup:{dur:"5 min",act:"Ask student what tech devices they use. List them in Lao, teach English words.",actLao:"ໃຊ້ເທັກໂນໂລຊີຫຍັງ?",tip:"Technology vocabulary is essential for modern English. Even in rural Laos, smartphones are increasingly common."},main:{dur:"20 min",desc:"Teach technology words and how to describe tech activities — I use my phone to..., I watch videos on...",script:"Teacher: 'Do you have a phone? ມີໂທລະສັບບໍ?'\nStudent: 'Yes!'\nTeacher: 'What do you use it for? I use my phone to message friends. What about you?'\nStudent: 'I use my phone to watch videos and listen to music!'"},practice:{dur:"10 min",inst:"Complete sentences about technology use.",examples:["I use my phone to ___","I want to learn how to ___","Technology is useful because ___"]},speaking:["What technology do you use every day?","How do you use the internet?","What apps do you use?"],hw:"Write 5 sentences about technology in your life.",notes:"Technology vocabulary is constantly evolving. Connect English technology words to apps and platforms students actually use — many app interfaces are already in English."}
+        },
+        {id:"l5t8",name:"Environment",nameLao:"ສິ່ງແວດລ້ອມ",emoji:"🌍",vocab:[{e:"Environment",l:"ສິ່ງແວດລ້ອມ",d:"Natural world around us"},{e:"Pollution",l:"ມົນລະພິດ",d:"Damage to nature"},{e:"Recycle",l:"ນຳໃຊ້ຄືນ",d:"Use again"},{e:"Protect",l:"ປົກປ້ອງ",d:"Keep safe"},{e:"Clean",l:"ສະອາດ",d:"Not dirty"},{e:"Dirty",l:"ສົກກະປົກ",d:"Not clean"},{e:"Save",l:"ປະຢັດ",d:"Use carefully"},{e:"Nature",l:"ທຳມະຊາດ",d:"The natural world"}],flashcards:[{p:"What is ມົນລະພິດ in English?",h:"ທຳລາຍທຳມະຊາດ",a:"Pollution"},{p:"What is ນຳໃຊ້ຄືນ in English?",h:"ໃຊ້ຄືນ",a:"Recycle"},{p:"What is ປົກປ້ອງ in English?",h:"ຮັກສາ",a:"Protect"}],lesson:{obj:"Students will discuss environmental issues in simple English",objLao:"ສົນທະນາບັນຫາສິ່ງແວດລ້ອມ",warmup:{dur:"5 min",act:"Ask student to describe the environment near their home — is it clean or dirty?",actLao:"ສິ່ງແວດລ້ອມໃກ້ເຮືອນ",tip:"Environmental issues are globally important and locally relevant in Laos where rivers and forests face real pressures."},main:{dur:"20 min",desc:"Discuss what students can do to protect the environment. Teach relevant vocabulary.",script:"Teacher: 'Is the Mekong River clean or polluted? ສະອາດ ຫຼື ມົນລະພິດ?'\nStudent: 'I think it has some pollution.'\nTeacher: 'What can we do to protect it? ເຮົາສາມາດເຮັດຫຍັງ?'\nStudent: 'We can clean the banks. We should not throw rubbish!'"},practice:{dur:"10 min",inst:"Give environmental advice using should/should not.",examples:["We should recycle paper","We should not cut down trees","We can protect the river by ___"]},speaking:["What environmental problems exist in Laos?","How can you help the environment?","Is the air clean in your town?"],hw:"Write 3 things you will do to help the environment.",notes:"Environmental consciousness connects English to real world action. Students who can discuss environmental issues in English are equipped for meaningful global conversations."}
+        }
+      ]
+    },
+    {
+      id:6,title:"Level 6",grade:"Grade 5",age:"Age 10–12",desc:"Complex sentences and academic English foundations",descLao:"ປະໂຫຍກຊັບຊ້ອນ ແລະ ພາສາອັງກິດວິຊາການ",langMix:"20% Lao support",
+      topics:[
+        {id:"l6t1",name:"Academic Writing",nameLao:"ການຂຽນວິຊາການ",emoji:"📝",vocab:[{e:"Essay",l:"ບົດຄວາມ",d:"A piece of writing"},{e:"Argument",l:"ການໂຕ້ວາທີ",d:"A point you want to prove"},{e:"Evidence",l:"ຫຼັກຖານ",d:"Proof of something"},{e:"Topic sentence",l:"ປະໂຫຍກຫຼັກ",d:"The main sentence in a paragraph"},{e:"Conclusion",l:"ບົດສະຫຼຸບ",d:"The final part of an essay"},{e:"Introduction",l:"ການແນະນຳ",d:"The opening part"},{e:"Support",l:"ສະໜັບສະໜູນ",d:"Give reasons"},{e:"Example",l:"ຕົວຢ່າງ",d:"An instance to illustrate"}],flashcards:[{p:"What is ຫຼັກຖານ in English?",h:"ພິສູດ",a:"Evidence"},{p:"What is ບົດຄວາມ in English?",h:"ຂຽນໃນໂຮງຮຽນ",a:"Essay"},{p:"What is ບົດສະຫຼຸບ in English?",h:"ຕອນທ້າຍ",a:"Conclusion"}],lesson:{obj:"Students will write a basic 3-paragraph essay in English",objLao:"ຂຽນບົດຄວາມ 3 ຕອນ",warmup:{dur:"5 min",act:"Ask student to argue for their favorite food — why is it the best? This is the core of essay writing.",actLao:"ໂຕ້ວາທີກ່ຽວກັບອາຫານທີ່ດີທີ່ສຸດ",tip:"Essay writing is the gateway to academic and professional English. It is challenging but transformatively valuable."},main:{dur:"25 min",desc:"Teach the 3-paragraph structure: Introduction (state your opinion), Body (give 2 reasons), Conclusion (repeat your opinion).",script:"Teacher: 'An essay has 3 parts. First: Introduction — state what you think. Second: Body — give reasons. Third: Conclusion — say your opinion again. Let's write about your favorite hobby!'"},practice:{dur:"10 min",inst:"Write a 3-paragraph mini essay on a simple topic.",examples:["Introduction: I think football is the best sport.","Body: First, it is exciting. Second, it keeps you healthy.","Conclusion: For these reasons football is the best."]},speaking:["Read your essay out loud","What is the main argument of your essay?","What evidence supports your opinion?"],hw:"Write a full essay — Why is Laos a great country?",notes:"Building essay writing skills at this level sets students up for success in high school and university English. It is the most transferable academic skill."}
+        },
+        {id:"l6t2",name:"Formal vs Informal",nameLao:"ທາງການ ແລະ ບໍ່ທາງການ",emoji:"👔",vocab:[{e:"Formal",l:"ທາງການ",d:"Official and polite"},{e:"Informal",l:"ບໍ່ທາງການ",d:"Casual and friendly"},{e:"Polite",l:"ສຸພາບ",d:"Showing good manners"},{e:"Respectful",l:"ນັບຖື",d:"Showing respect"},{e:"Professional",l:"ມືອາຊີບ",d:"Related to work"},{e:"Slang",l:"ພາສາສາມັນ",d:"Casual everyday language"},{e:"Greet",l:"ທັກທາຍ",d:"Welcome someone"},{e:"Address",l:"ເອີ້ນຊື່",d:"How you refer to someone"}],flashcards:[{p:"What is ທາງການ in English?",h:"ລະດັບທາງການ",a:"Formal"},{p:"What is ສຸພາບ in English?",h:"ມີມາລະຍາດ",a:"Polite"},{p:"What is ມືອາຊີບ in English?",h:"ລະດັບວິຊາຊີບ",a:"Professional"}],lesson:{obj:"Students will know when to use formal vs informal English",objLao:"ຮູ້ເວລາໃຊ້ທາງການ ແລະ ບໍ່ທາງການ",warmup:{dur:"5 min",act:"Compare: 'Hey! What's up?' vs 'Good morning sir, how do you do?' Which is formal? When would you use each?",actLao:"ສອງຮູບແບບ — ໃຊ້ເວລາໃດ?",tip:"Code-switching between formal and informal registers is one of the most valuable real-world English skills, especially for career and travel contexts."},main:{dur:"20 min",desc:"Teach formal and informal equivalents for common situations. Interview, meeting a teacher, talking to a friend.",script:"Teacher: 'With friends: Hey! How are you doing? With teacher: Good morning. How are you?'\nStudent: 'Are they the same meaning?'\nTeacher: 'Yes! But different situations. With boss or teacher — always formal!'"},practice:{dur:"10 min",inst:"Rewrite informal sentences as formal ones.",examples:["Hey what's up → Good morning, how are you?","Wanna eat? → Would you like to have lunch?","See ya! → Goodbye, it was nice to meet you."]},speaking:["How would you greet your teacher vs your friend?","What is the formal way to ask for something?","When is informal English okay?"],hw:"Write one formal email and one informal text message on the same topic.",notes:"This skill is particularly valuable for students aiming for professional or academic English. The ability to adjust register is a mark of true fluency."}
+        },
+        {id:"l6t3",name:"Presentations",nameLao:"ການນຳສະເໜີ",emoji:"🎤",vocab:[{e:"Introduce",l:"ແນະນຳ",d:"Present something or someone"},{e:"Topic",l:"ຫົວຂໍ້",d:"Subject of presentation"},{e:"Slide",l:"ສໄລດ໌",d:"Page in a presentation"},{e:"Audience",l:"ຜູ້ຟັງ",d:"People watching"},{e:"Speak clearly",l:"ເວົ້າຊັດເຈນ",d:"Easy to understand"},{e:"First",l:"ທຳອິດ",d:"Number one step"},{e:"In conclusion",l:"ໃນທີ່ສຸດ",d:"To end a presentation"},{e:"Any questions?",l:"ມີຄຳຖາມບໍ?",d:"Invite audience questions"}],flashcards:[{p:"How do you end a presentation?",h:"ສຸດທ້າຍ",a:"In conclusion / Thank you"},{p:"What is ຜູ້ຟັງ in English?",h:"ຄົນເບິ່ງ",a:"Audience"},{p:"How do you say ມີຄຳຖາມບໍ? in English?",h:"ຮຽນຈາກຜູ້ຟັງ",a:"Any questions?"}],lesson:{obj:"Students will give a short presentation in English",objLao:"ນຳສະເໜີສັ້ນໆ",warmup:{dur:"5 min",act:"Ask student to talk for 30 seconds about their weekend without stopping — builds speaking confidence",actLao:"ເວົ້າ 30 ວິນາທີ",tip:"Public speaking confidence in English is built through repetition. Short presentations practiced regularly create dramatic improvement."},main:{dur:"25 min",desc:"Teach presentation structure and practice phrases. Student prepares and delivers a 1-minute presentation on any topic.",script:"Teacher: 'Good morning everyone. Today I will talk about Laos. First, Laos is in Southeast Asia. Second, it has the Mekong River. In conclusion, Laos is beautiful. Thank you! Any questions?'\nStudent: [prepares and practices their own version]"},practice:{dur:"10 min",inst:"Deliver a 1-minute presentation on a chosen topic.",examples:["Introduction: 'Today I will talk about ___'","Body: 'First... Second...'","Conclusion: 'In conclusion... Thank you!'"]},speaking:["Give your presentation to me","What is the most important thing you said?","What questions might the audience ask?"],hw:"Prepare a 2-minute presentation on Laos for next lesson.",notes:"Regular short presentations build speaking confidence faster than any other method. Even 1-2 minutes per session adds up to dramatic fluency gains over time."}
+        },
+        {id:"l6t4",name:"Idioms",nameLao:"ສຳນວນ",emoji:"🌈",vocab:[{e:"Break a leg",l:"ໂຊກດີ",d:"Good luck"},{e:"It's raining cats and dogs",l:"ຝົນຕົກໜັກ",d:"Raining very hard"},{e:"Piece of cake",l:"ງ່າຍຫຼາຍ",d:"Very easy"},{e:"Under the weather",l:"ຮູ້ສຶກບໍ່ດີ",d:"Feeling sick"},{e:"Hit the books",l:"ໄປຮຽນ",d:"Study hard"},{e:"Cost an arm and a leg",l:"ແພງຫຼາຍ",d:"Very expensive"},{e:"Once in a blue moon",l:"ບາງທີ",d:"Very rarely"},{e:"Get the ball rolling",l:"ເລີ່ມຕົ້ນ",d:"Start something"}],flashcards:[{p:"What does 'Break a leg' mean?",h:"ໂຊກດີ",a:"Good luck"},{p:"What does 'Piece of cake' mean?",h:"ງ່າຍ",a:"Very easy"},{p:"What does 'Under the weather' mean?",h:"ຮູ້ສຶກບໍ່ດີ",a:"Feeling sick"}],lesson:{obj:"Students will understand and use common English idioms",objLao:"ເຂົ້າໃຈ ແລະ ໃຊ້ສຳນວນ",warmup:{dur:"5 min",act:"Say 'Break a leg!' Student looks confused — explain that idioms don't mean what the words say literally.",actLao:"ສຳນວນບໍ່ໝາຍຄວາມໂດຍຕົງ",tip:"Idioms are fun and memorable precisely because they are strange. Students love learning them because they feel like they have unlocked a secret of native English."},main:{dur:"20 min",desc:"Teach 8 idioms with funny explanations of the literal vs real meaning. Create a visual for each.",script:"Teacher: 'It is raining cats and dogs! [pause] Are there cats and dogs falling?'\nStudent: [laughs] 'No!'\nTeacher: 'Right! It means VERY heavy rain! ຝົນຕົກໜັກ!'"},practice:{dur:"10 min",inst:"Match the idiom to its meaning and use it in a sentence.",examples:["I have a big test tomorrow — break a leg!","This homework is a piece of cake!","I am feeling under the weather today."]},speaking:["Use 3 idioms in sentences","Can you think of a Lao expression that is similar?","When might you say 'hit the books'?"],hw:"Use 3 English idioms in conversation this week.",notes:"Idioms signal advanced English competence. Students who know common idioms are often perceived as more fluent than students with larger vocabulary but no idiomatic knowledge."}
+        },
+        {id:"l6t5",name:"Debate",nameLao:"ການໂຕ້ວາທີ",emoji:"⚔️",vocab:[{e:"Debate",l:"ໂຕ້ວາທີ",d:"Formal argument"},{e:"For",l:"ສະໜັບສະໜູນ",d:"Agree with the idea"},{e:"Against",l:"ຕ້ານ",d:"Disagree with the idea"},{e:"Point",l:"ຈຸດ",d:"A single argument"},{e:"Rebuttal",l:"ການໂຕ້ຕອບ",d:"Counter argument"},{e:"Win",l:"ຊະນະ",d:"Come out best"},{e:"Convince",l:"ໂນ້ມໜ້າວ",d:"Make someone believe you"},{e:"Evidence",l:"ຫຼັກຖານ",d:"Proof of your point"}],flashcards:[{p:"What is ໂຕ້ວາທີ in English?",h:"ໂຕ້ຖຽງ",a:"Debate"},{p:"What is ການໂຕ້ຕອບ in English?",h:"ຕອບໂຕ້",a:"Rebuttal"},{p:"What is ໂນ້ມໜ້າວ in English?",h:"ເຮັດໃຫ້ເຊື່ອ",a:"Convince"}],lesson:{obj:"Students will argue both sides of a topic in English",objLao:"ໂຕ້ວາທີທັງສອງດ້ານ",warmup:{dur:"5 min",act:"Ask student their opinion on a topic — then ask them to argue the opposite view.",actLao:"ໂຕ້ວາທີດ້ານຕ່າງ",tip:"The ability to argue both sides of an issue is a critical thinking skill as much as a language skill. It broadens perspective and builds flexibility."},main:{dur:"25 min",desc:"Mini debate on a simple topic — Is city life better than village life? Teacher takes one side, student takes the other.",script:"Teacher: 'I think city life is better — more opportunities, better hospitals!'\nStudent: 'I disagree! Village life is better — it is peaceful and close to nature!'\nTeacher: 'Good point! But what about education? Cities have better schools!'\nStudent: 'That is true, but villages have strong community!'"},practice:{dur:"10 min",inst:"Give 2 arguments for AND 2 arguments against a topic.",examples:["FOR: City life has better jobs and education","AGAINST: Village life has fresh air and community","REBUTTAL: However, technology can improve village life"]},speaking:["What is your position on city vs village life?","Give me your strongest argument","How would you respond to my rebuttal?"],hw:"Write arguments for and against using smartphones in school.",notes:"Debate in English is excellent preparation for university and professional environments. Even in 1-on-1 format teacher vs student debates are highly engaging."}
+        },
+        {id:"l6t6",name:"Cultural Exchange",nameLao:"ການແລກປ່ຽນວັດທະນະທຳ",emoji:"🌏",vocab:[{e:"Culture",l:"ວັດທະນະທຳ",d:"Way of life of people"},{e:"Tradition",l:"ປະເພນີ",d:"Customs passed down"},{e:"Festival",l:"ງານບຸນ",d:"Celebration event"},{e:"Custom",l:"ຮີດຄອງ",d:"Usual practice"},{e:"Language",l:"ພາສາ",d:"System of communication"},{e:"Religion",l:"ສາສະໜາ",d:"Belief system"},{e:"Identity",l:"ເອກກະລັກ",d:"Who you are"},{e:"Diversity",l:"ຄວາມຫຼາກຫຼາຍ",d:"Many different types"}],flashcards:[{p:"What is ວັດທະນະທຳ in English?",h:"ຊີວິດຂອງຄົນ",a:"Culture"},{p:"What is ປະເພນີ in English?",h:"ສົ່ງຕໍ່ຈາກອະດີດ",a:"Tradition"},{p:"What is ຄວາມຫຼາກຫຼາຍ in English?",h:"ຫຼາຍຊະນິດ",a:"Diversity"}],lesson:{obj:"Students will describe Lao culture and traditions in English",objLao:"ອະທິບາຍວັດທະນະທຳລາວ",warmup:{dur:"5 min",act:"Ask student what makes Lao culture unique. List answers in both languages.",actLao:"ຫຍັງທີ່ເຮັດໃຫ້ລາວພິເສດ?",tip:"Teaching students to describe their own culture in English is enormously empowering. It transforms English from a foreign imposition into a tool for cultural pride."},main:{dur:"20 min",desc:"Teach cultural vocabulary and practice describing Lao traditions, festivals, and customs in English.",script:"Teacher: 'Tell me about Boun Pi Mai — the Lao New Year!'\nStudent: 'Boun Pi Mai is a big festival in April.'\nTeacher: 'What do people do?'\nStudent: 'People throw water and celebrate. It is a tradition in Laos.'"},practice:{dur:"10 min",inst:"Describe a Lao tradition or festival in 3-4 English sentences.",examples:["Boun Pi Mai is the Lao New Year in April","People celebrate by throwing water","It is an important tradition in Lao culture"]},speaking:["Describe your favorite Lao festival","What food is traditional in Laos?","How is Lao culture different from other countries?"],hw:"Write a short description of a Lao tradition for someone who has never visited Laos.",notes:"This is deeply valuable content — students who can explain their culture to foreigners become cultural ambassadors. This skill is directly useful for tourism, diplomacy, and international friendship."}
+        },
+        {id:"l6t7",name:"Job Interviews",nameLao:"ການສໍາພາດ",emoji:"💼",vocab:[{e:"Interview",l:"ສຳພາດ",d:"Meeting to discuss a job"},{e:"Qualification",l:"ຄຸນສົມບັດ",d:"Skills and education"},{e:"Experience",l:"ປະສົບການ",d:"Previous work done"},{e:"Strength",l:"ຈຸດແຂງ",d:"What you are good at"},{e:"Weakness",l:"ຈຸດອ່ອນ",d:"What needs improvement"},{e:"Salary",l:"ເງິນເດືອນ",d:"Money earned from work"},{e:"Position",l:"ຕຳແໜ່ງ",d:"Job title"},{e:"Hired",l:"ຖືກຈ້າງ",d:"Got the job"}],flashcards:[{p:"What is ການສຳພາດ in English?",h:"ຄຸຍກ່ຽວກັບວຽກ",a:"Interview"},{p:"What is ປະສົບການ in English?",h:"ເຄີຍເຮັດຫຍັງ",a:"Experience"},{p:"What is ຈຸດແຂງ in English?",h:"ດີດ້ານໃດ",a:"Strength"}],lesson:{obj:"Students will practice job interview English",objLao:"ຝຶກສຳພາດວຽກ",warmup:{dur:"5 min",act:"Ask student what job they want and what they think an interviewer would ask.",actLao:"ຢາກເຮັດວຽກຫຍັງ?",tip:"Job interview preparation is one of the most practically valuable things English can offer a Lao student. A student who can interview in English can access dramatically better opportunities."},main:{dur:"25 min",desc:"Role play a full job interview. Teacher is the interviewer, student is the candidate.",script:"Teacher: 'Good morning! Please sit down. Can you introduce yourself?'\nStudent: 'Good morning! My name is ___. I am from Laos. I have experience in ___'\nTeacher: 'What are your strengths?'\nStudent: 'I am hardworking, friendly and I learn quickly.'\nTeacher: 'Why do you want this job?'\nStudent: 'I want to develop my skills and help people.'"},practice:{dur:"10 min",inst:"Answer common interview questions in full sentences.",examples:["My name is ___ and I am from ___","My greatest strength is ___","I want this job because ___"]},speaking:["Tell me about yourself","What are your strengths and weaknesses?","Why should we hire you?"],hw:"Prepare answers to 5 interview questions for next lesson.",notes:"Even if students do not plan to work with foreigners, interview skills translate to Lao-language interviews as well. The structured thinking and self-presentation skills are universal."}
+        },
+        {id:"l6t8",name:"Travel English",nameLao:"ພາສາອັງກິດການທ່ອງທ່ຽວ",emoji:"✈️",vocab:[{e:"Airport",l:"ສະໜາມບິນ",d:"Where planes land"},{e:"Passport",l:"ໜັງສືຜ່ານແດນ",d:"Travel document"},{e:"Hotel",l:"ໂຮງແຮມ",d:"Place to stay"},{e:"Check in",l:"ເຊັກອິນ",d:"Register at hotel or airport"},{e:"Reservation",l:"ການຈອງ",d:"Booking in advance"},{e:"Tourist",l:"ນັກທ່ອງທ່ຽວ",d:"Person visiting a place"},{e:"Exchange rate",l:"ອັດຕາແລກປ່ຽນ",d:"Value of currency"},{e:"Recommend",l:"ແນະນຳ",d:"Suggest something"}],flashcards:[{p:"What is ໜັງສືຜ່ານແດນ in English?",h:"ເດີນທາງສາກົນ",a:"Passport"},{p:"What is ໂຮງແຮມ in English?",h:"ຢູ່ກ່ຽວ",a:"Hotel"},{p:"What is ນັກທ່ອງທ່ຽວ in English?",h:"ຜູ້ທ່ຽວ",a:"Tourist"}],lesson:{obj:"Students will handle travel situations in English",objLao:"ຈັດການສະຖານະການທ່ອງທ່ຽວ",warmup:{dur:"5 min",act:"Ask student where they would travel if they could go anywhere. Teach relevant vocabulary.",actLao:"ຢາກໄປທ່ຽວໃສ?",tip:"Laos is growing as a tourist destination. Both welcoming tourists AND traveling abroad are realistic scenarios for Lao English learners."},main:{dur:"20 min",desc:"Practice common travel scenarios — hotel check in, asking directions, ordering food at a restaurant as a tourist.",script:"Teacher [hotel staff]: 'Good evening! Welcome! Do you have a reservation?'\nStudent [tourist]: 'Yes! My name is ___. I reserved a room for 2 nights.'\nTeacher: 'Excellent! Here is your key. Breakfast is at 7 AM. Do you need anything?'\nStudent: 'Can you recommend a good restaurant nearby?'"},practice:{dur:"10 min",inst:"Practice travel phrases in context.",examples:["I have a reservation under ___","Can you recommend a restaurant?","Where is the nearest airport?"]},speaking:["Role play checking into a hotel","How would you describe Laos to a tourist?","What would you show a tourist in your town?"],hw:"Write a 10-sentence guide to visiting your town for a foreign tourist.",notes:"Tourism is one of Laos's growing industries. Students who can speak English to tourists have direct economic opportunity. This lesson has immediate practical career relevance."}
+        }
+      ]
+    }
+  ]
+};
+
+// Add levels 7-12 as condensed versions
+for(let i=7;i<=12;i++){
+  const levelConfigs=[
+    {grade:"Grade 6",age:"Age 11-13",desc:"Intermediate conversation and writing",descLao:"ການສົນທະນາລະດັບກາງ",mix:"10% Lao"},
+    {grade:"Grade 7",age:"Age 12-14",desc:"Advanced grammar and reading",descLao:"ໄວຍາກອນ ແລະ ການອ່ານຂັ້ນສູງ",mix:"5% Lao"},
+    {grade:"Grade 8",age:"Age 13-15",desc:"Literature and critical thinking",descLao:"ວັນນະກຳ ແລະ ການຄິດວິເຄາະ",mix:"5% Lao"},
+    {grade:"High School",age:"Age 14-17",desc:"Pre-university English preparation",descLao:"ການກຽມໂຮງຮຽນ",mix:"English only"},
+    {grade:"Advanced",age:"Age 16-18",desc:"IELTS and professional English",descLao:"ພາສາອັງກິດວິຊາຊີບ",mix:"English only"},
+    {grade:"College Level",age:"Age 18+",desc:"University and career English",descLao:"ພາສາອັງກິດຂັ້ນສູງ",mix:"English only"}
+  ];
+  const cfg=levelConfigs[i-7];
+  const advTopics=[
+    ["Grammar Deep Dive","Academic Reading","Essay Writing","Public Speaking","Business Communication","Research Skills","Critical Analysis","IELTS Preparation"],
+    ["Tenses Review","Comprehension Strategies","Argumentative Writing","Debate Skills","Professional Email","Literature Analysis","Current Affairs","University English"],
+    ["Complex Sentences","Poetry Analysis","Report Writing","Interview Skills","Business Meetings","Media Literacy","Cross-cultural Communication","Career Planning"],
+    ["Advanced Grammar","Novel Study","Thesis Writing","Negotiation English","Presentation Skills","Academic Journals","Philosophy in English","Test Strategies"],
+    ["Error Correction","Short Stories","Research Papers","Leadership Communication","Job Applications","News Analysis","Ethical Debates","Exam Techniques"],
+    ["Mastery Grammar","Classic Literature","Dissertation Skills","Executive Communication","Portfolio Building","Global Issues","Advanced Debate","Professional Certification"]
+  ][i-7];
+  
+  CURRICULUM.levels.push({
+    id:i,title:`Level ${i}`,grade:cfg.grade,age:cfg.age,desc:cfg.desc,descLao:cfg.descLao,langMix:cfg.mix,
+    topics:advTopics.map((name,idx)=>({
+      id:`l${i}t${idx+1}`,
+      name:name,
+      nameLao:name,
+      emoji:["📚","✍️","🎯","💬","📊","🔬","🌐","🏆"][idx],
+      vocab:[
+        {e:"Advanced",l:"ຂັ້ນສູງ",d:"High level"},
+        {e:"Practice",l:"ຝຶກ",d:"Do repeatedly to improve"},
+        {e:"Develop",l:"ພັດທະນາ",d:"Grow and improve"},
+        {e:"Analyze",l:"ວິເຄາະ",d:"Examine carefully"},
+        {e:"Evaluate",l:"ປະເມີນ",d:"Judge the value"},
+        {e:"Create",l:"ສ້າງ",d:"Make something new"},
+        {e:"Apply",l:"ນໍາໃຊ້",d:"Use knowledge"},
+        {e:"Master",l:"ຊ່ຽວຊານ",d:"Become expert at"}
+      ],
+      flashcards:[
+        {p:`What does '${name}' involve?`,h:"ຮຽນ",a:`Improving ${name.toLowerCase()} skills in English`},
+        {p:"What is ການຝຶກ in English?",h:"ເຮັດຊ້ຳ",a:"Practice"},
+        {p:"What is ຊ່ຽວຊານ in English?",h:"ລະດັບສູງສຸດ",a:"Master"}
+      ],
+      lesson:{
+        obj:`Students will develop ${name.toLowerCase()} skills in English at Level ${i}`,
+        objLao:`ພັດທະນາທັກສະ ${name} ຂັ້ນ ${i}`,
+        warmup:{dur:"5 min",act:`Review previous ${name.toLowerCase()} concepts. Ask student what they remember from last session.`,actLao:`ທົບທວນ ${name}`,tip:`At Level ${i}, students have substantial English foundation. Push them to think critically and use complex language structures.`},
+        main:{dur:"25 min",desc:`Deep dive into ${name.toLowerCase()}. Use authentic English materials — articles, videos, or real documents appropriate to this level. Encourage student to lead parts of the lesson.`,script:`Teacher: "Today we work on ${name}. What do you already know about this topic?"\nStudent: [shares knowledge in English]\nTeacher: "Good! Let's go deeper. What questions do you have?"\nStudent: [asks questions in English]\nTeacher: [guides through material, correcting and expanding]`},
+        practice:{dur:"15 min",inst:`Apply ${name.toLowerCase()} skills in a practical exercise appropriate to Level ${i}.`,examples:[`Apply ${name.toLowerCase()} in a real context`,`Analyze an example of ${name.toLowerCase()}`,`Create your own example of ${name.toLowerCase()}`]},
+        speaking:[`Explain ${name.toLowerCase()} in your own words`,`Give an example from real life`,`How will you use this skill outside the classroom?`],
+        hw:`Complete an extended ${name.toLowerCase()} exercise. Bring results to next session for review.`,
+        notes:`Level ${i} students should be doing most of the talking. Teacher role shifts to facilitator and corrector. Assign independent work between sessions and review it together. Real English content — articles, videos, podcasts — should supplement in-person lessons.`
+      }
+    }))
+  });
+}
+
+// =================== APP STATE ===================
+let currentScreen = 'homeScreen';
+let teacherSelectedLevel = null;
+let studentSelectedLevel = null;
+let currentFlashcardIndex = 0;
+let currentFlashcards = [];
+let flashcardRevealed = false;
+let students = JSON.parse(localStorage.getItem('laosStudents') || '[]');
+let currentStudentIndex = null;
+let logStudentIndex = null;
+
+// =================== NAVIGATION ===================
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  currentScreen = id;
+  if(id==='teacherScreen') initTeacherLevels();
+  if(id==='studentScreen') initStudentLevels();
+  if(id==='trackerScreen') renderStudentList();
+  window.scrollTo(0,0);
+}
+
+// =================== TEACHER MODE ===================
+function initTeacherLevels(){
+  const grid = document.getElementById('teacherLevelGrid');
+  grid.innerHTML = CURRICULUM.levels.map(l=>`
+    <div class="level-btn" onclick="selectTeacherLevel(${l.id})" id="tlvl-${l.id}">
+      <div class="lv-num">${l.id}</div>
+      <div class="lv-label">${l.grade}</div>
+      <div class="lv-age">${l.age}</div>
+    </div>`).join('');
+  document.getElementById('teacherTopicList').style.display='none';
+  document.getElementById('teacherLessonView').style.display='none';
+}
+
+function selectTeacherLevel(id){
+  teacherSelectedLevel = CURRICULUM.levels.find(l=>l.id===id);
+  document.querySelectorAll('#teacherLevelGrid .level-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(`tlvl-${id}`).classList.add('active');
+  
+  const topicList = document.getElementById('teacherTopics');
+  topicList.innerHTML = teacherSelectedLevel.topics.map(t=>`
+    <div class="topic-btn" onclick="showTeacherLesson('${t.id}')">
+      <span class="topic-emoji">${t.emoji}</span>
+      <div class="topic-info">
+        <div class="t-name">${t.name}</div>
+        <div class="t-lao">${t.nameLao}</div>
+      </div>
+      <span class="topic-arrow">›</span>
+    </div>`).join('');
+  document.getElementById('teacherTopicList').style.display='block';
+  document.getElementById('teacherLessonView').style.display='none';
+}
+
+function showTeacherLesson(topicId){
+  const topic = teacherSelectedLevel.topics.find(t=>t.id===topicId);
+  const l = topic.lesson;
+  
+  const view = document.getElementById('teacherLessonView');
+  view.style.display='block';
+  view.innerHTML = `
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+      <button onclick="document.getElementById('teacherLessonView').style.display='none';document.getElementById('teacherTopicList').style.display='block';" style="background:#EEF4FF;border:none;border-radius:10px;padding:8px 16px;color:var(--primary);font-family:Nunito,sans-serif;font-weight:700;cursor:pointer;">‹ Back</button>
+      <div>
+        <div style="font-size:1.1rem;font-weight:800;">${topic.emoji} ${topic.name}</div>
+        <div style="font-family:Sarabun,sans-serif;font-size:0.85rem;color:var(--text-muted);">${topic.nameLao} · ${teacherSelectedLevel.title}</div>
+      </div>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-section-title"><span class="dot"></span> Objective</div>
+      <div class="lesson-text">${l.obj}</div>
+      <div class="lao-text">${l.objLao}</div>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-section-title"><span class="dot"></span> Session Timeline</div>
+      <div class="timeline">
+        ${[
+          {n:'1',t:'Warm-Up',d:l.warmup.dur,desc:l.warmup.act},
+          {n:'2',t:'Vocabulary',d:'10 min',desc:`Teach all ${topic.vocab.length} vocabulary words using Lao translations`},
+          {n:'3',t:'Main Activity',d:l.main.dur,desc:l.main.desc.substring(0,100)+'...'},
+          {n:'4',t:'Practice',d:l.practice.dur,desc:l.practice.inst},
+          {n:'5',t:'Speaking',d:'5 min',desc:'Speaking prompts and open conversation'},
+          {n:'6',t:'Homework',d:'2 min',desc:l.hw}
+        ].map(s=>`
+          <div class="tl-item">
+            <div class="tl-dot">${s.n}</div>
+            <div class="tl-body">
+              <div class="tl-time">${s.d}</div>
+              <div class="tl-title">${s.t}</div>
+              <div class="tl-desc">${s.desc}</div>
+            </div>
+          </div>`).join('')}
+      </div>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-section-title"><span class="dot"></span> Vocabulary (${topic.vocab.length} words)</div>
+      <div class="vocab-grid">
+        ${topic.vocab.map(v=>`
+          <div class="vocab-card">
+            <div class="vocab-english">${v.e}</div>
+            <div class="vocab-lao">${v.l}</div>
+            <div class="vocab-def">${v.d}</div>
+          </div>`).join('')}
+      </div>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-section-title"><span class="dot"></span> Warm-Up · ${l.warmup.dur}</div>
+      <div class="lesson-text">${l.warmup.act}</div>
+      <div class="lao-text">${l.warmup.actLao}</div>
+      <div class="tip-box"><div style="font-size:0.65rem;font-weight:700;letter-spacing:1.5px;color:var(--gold);margin-bottom:4px;">TEACHER TIP</div><div style="font-size:0.82rem;color:#7A5500;">${l.warmup.tip}</div></div>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-section-title"><span class="dot"></span> Main Activity · ${l.main.dur}</div>
+      <div class="lesson-text">${l.main.desc}</div>
+      <div class="script-box">
+        <div class="script-label">EXAMPLE SCRIPT · ສຄຣິບຕົວຢ່າງ</div>
+        <div class="script-text">${l.main.script}</div>
+      </div>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-section-title"><span class="dot"></span> Practice Exercise · ${l.practice.dur}</div>
+      <div class="lesson-text">${l.practice.inst}</div>
+      <div style="margin-top:10px;">
+        ${l.practice.examples.map(e=>`<div class="example-row">→ ${e}</div>`).join('')}
+      </div>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-section-title"><span class="dot"></span> Speaking Prompts</div>
+      ${l.speaking.map((s,i)=>`<div class="prompt-row"><span class="prompt-num">${i+1}.</span><span class="prompt-text">${s}</span></div>`).join('')}
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-section-title"><span class="dot"></span> Homework · ການບ້ານ</div>
+      <div class="hw-box"><div class="lesson-text">${l.hw}</div></div>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-section-title"><span class="dot"></span> Teacher Notes</div>
+      <div class="notes-box"><div class="lesson-text">${l.notes}</div></div>
+    </div>
+
+    <button class="print-btn" onclick="window.print()">🖨 Print This Lesson Plan</button>
+  `;
+  document.getElementById('teacherTopicList').style.display='none';
+  view.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// =================== STUDENT MODE ===================
+function initStudentLevels(){
+  const grid = document.getElementById('studentLevelGrid');
+  grid.innerHTML = CURRICULUM.levels.map(l=>`
+    <div class="level-btn" onclick="selectStudentLevel(${l.id})" id="slvl-${l.id}">
+      <div class="lv-num">${l.id}</div>
+      <div class="lv-label">${l.grade}</div>
+      <div class="lv-age">${l.age}</div>
+    </div>`).join('');
+  document.getElementById('studentTopicSelect').style.display='none';
+  document.getElementById('studentPracticeArea').style.display='none';
+}
+
+function selectStudentLevel(id){
+  studentSelectedLevel = CURRICULUM.levels.find(l=>l.id===id);
+  document.querySelectorAll('#studentLevelGrid .level-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(`slvl-${id}`).classList.add('active');
+  
+  const topicList = document.getElementById('studentTopics');
+  topicList.innerHTML = studentSelectedLevel.topics.map(t=>`
+    <div class="topic-btn" onclick="startStudentPractice('${t.id}')">
+      <span class="topic-emoji">${t.emoji}</span>
+      <div class="topic-info">
+        <div class="t-name">${t.name}</div>
+        <div class="t-lao">${t.nameLao}</div>
+      </div>
+      <span class="topic-arrow">›</span>
+    </div>`).join('');
+  document.getElementById('studentTopicSelect').style.display='block';
+  document.getElementById('studentPracticeArea').style.display='none';
+}
+
+function startStudentPractice(topicId){
+  const topic = studentSelectedLevel.topics.find(t=>t.id===topicId);
+  currentFlashcards = topic.vocab;
+  currentFlashcardIndex = 0;
+  flashcardRevealed = false;
+  
+  const area = document.getElementById('studentPracticeArea');
+  area.style.display='block';
+  area.innerHTML = `
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+      <button onclick="document.getElementById('studentPracticeArea').style.display='none';document.getElementById('studentTopicSelect').style.display='block';" style="background:#E8F8F0;border:none;border-radius:10px;padding:8px 16px;color:var(--green);font-family:Nunito,sans-serif;font-weight:700;cursor:pointer;">‹ Back</button>
+      <div style="font-size:1.1rem;font-weight:800;">${topic.emoji} ${topic.name} · ${topic.nameLao}</div>
+    </div>
+
+    <div style="text-align:center;margin-bottom:20px;">
+      <div style="display:inline-flex;gap:8px;background:white;border-radius:100px;padding:6px;border:1px solid var(--border);">
+        <button onclick="showStudentTab('flashcards','${topicId}')" id="tab-fc" style="padding:8px 20px;border-radius:100px;border:none;font-family:Nunito,sans-serif;font-weight:700;font-size:0.85rem;cursor:pointer;background:var(--green);color:white;">Flashcards</button>
+        <button onclick="showStudentTab('exercises','${topicId}')" id="tab-ex" style="padding:8px 20px;border-radius:100px;border:none;font-family:Nunito,sans-serif;font-weight:700;font-size:0.85rem;cursor:pointer;background:transparent;color:var(--text-muted);">Exercises</button>
+        <button onclick="showStudentTab('vocab','${topicId}')" id="tab-vc" style="padding:8px 20px;border-radius:100px;border:none;font-family:Nunito,sans-serif;font-weight:700;font-size:0.85rem;cursor:pointer;background:transparent;color:var(--text-muted);">Vocabulary</button>
+      </div>
+    </div>
+
+    <div id="practiceContent"></div>
+  `;
+  showStudentTab('flashcards', topicId);
+  document.getElementById('studentTopicSelect').style.display='none';
+  area.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function showStudentTab(tab, topicId){
+  const topic = studentSelectedLevel.topics.find(t=>t.id===topicId);
+  ['fc','ex','vc'].forEach(t=>{ 
+    const btn=document.getElementById(`tab-${t}`);
+    if(btn){btn.style.background='transparent';btn.style.color='var(--text-muted)';}
+  });
+  const activeId=tab==='flashcards'?'fc':tab==='exercises'?'ex':'vc';
+  const btn=document.getElementById(`tab-${activeId}`);
+  if(btn){btn.style.background='var(--green)';btn.style.color='white';}
+  
+  const content = document.getElementById('practiceContent');
+  
+  if(tab==='flashcards'){
+    currentFlashcards = topic.vocab;
+    renderFlashcard(content);
+  } else if(tab==='exercises'){
+    renderExercises(content, topic);
+  } else {
+    renderVocabList(content, topic);
+  }
+}
+
+function renderFlashcard(container){
+  if(!currentFlashcards.length) return;
+  const card = currentFlashcards[currentFlashcardIndex];
+  container.innerHTML = `
+    <div class="fc-progress">Card <span>${currentFlashcardIndex+1}</span> of ${currentFlashcards.length}</div>
+    <div class="flashcard ${flashcardRevealed?'revealed':''}" onclick="toggleFlashcard()" id="theCard">
+      <div class="fc-hint">${flashcardRevealed?'✓ English':'ກົດເພື່ອເບິ່ງຄຳຕອບ · Tap to reveal'}</div>
+      <div class="fc-word">${flashcardRevealed?card.e:card.l}</div>
+      <div class="fc-lao">${flashcardRevealed?card.d:card.e}</div>
+      <div class="fc-tap">${flashcardRevealed?'Tap for next card →':'Tap to see English word'}</div>
+    </div>
+    <div class="fc-controls">
+      <button class="fc-btn prev" onclick="prevCard()">‹ Previous</button>
+      <button class="fc-btn next" onclick="nextCard()">Next ›</button>
+    </div>
+    <div class="stars-row">
+      ${currentFlashcards.map((_,i)=>`<div class="star ${i<=currentFlashcardIndex?'earned':''}">⭐</div>`).join('')}
+    </div>`;
+}
+
+function toggleFlashcard(){
+  flashcardRevealed = !flashcardRevealed;
+  renderFlashcard(document.getElementById('practiceContent'));
+}
+
+function nextCard(){
+  if(currentFlashcardIndex<currentFlashcards.length-1){currentFlashcardIndex++;flashcardRevealed=false;}
+  renderFlashcard(document.getElementById('practiceContent'));
+}
+
+function prevCard(){
+  if(currentFlashcardIndex>0){currentFlashcardIndex--;flashcardRevealed=false;}
+  renderFlashcard(document.getElementById('practiceContent'));
+}
+
+function renderExercises(container, topic){
+  const exercises = topic.flashcards;
+  let html = '';
+  exercises.forEach((ex,i)=>{
+    const correct = ex.a;
+    const wrong1 = topic.vocab[Math.floor(Math.random()*topic.vocab.length)].e;
+    const wrong2 = topic.vocab[Math.floor(Math.random()*topic.vocab.length)].e;
+    const options = [correct, wrong1, wrong2].filter((v,idx,arr)=>arr.indexOf(v)===idx).sort(()=>Math.random()-0.5).slice(0,3);
+    if(!options.includes(correct)) options[0]=correct;
+    
+    html+=`
+      <div class="exercise-card">
+        <div class="exercise-q">${i+1}. ${ex.p}</div>
+        <div class="exercise-lao">${ex.h}</div>
+        <div class="answer-options">
+          ${options.map(o=>`<button class="answer-opt" onclick="checkAnswer(this,'${o.replace(/'/g,"\\'")}','${correct.replace(/'/g,"\\'")}')">${o}</button>`).join('')}
+        </div>
+      </div>`;
+  });
+  container.innerHTML = html;
+}
+
+function checkAnswer(btn, selected, correct){
+  const opts = btn.parentElement.querySelectorAll('.answer-opt');
+  opts.forEach(o=>{o.disabled=true;o.style.pointerEvents='none';});
+  if(selected===correct){
+    btn.classList.add('correct');
+    btn.textContent = '✓ ' + btn.textContent + ' — Correct! ຖືກ!';
+  } else {
+    btn.classList.add('wrong');
+    opts.forEach(o=>{if(o.textContent===correct||o.textContent.includes(correct)){o.classList.add('correct');}});
+  }
+}
+
+function renderVocabList(container, topic){
+  container.innerHTML = `
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      ${topic.vocab.map(v=>`
+        <div class="vocab-card">
+          <div class="vocab-english">${v.e}</div>
+          <div class="vocab-lao">${v.l}</div>
+          <div class="vocab-def">${v.d}</div>
+        </div>`).join('')}
+    </div>`;
+}
+
+// =================== TRACKER ===================
+function renderStudentList(){
+  const list = document.getElementById('studentList');
+  if(!students.length){
+    list.innerHTML=`<div style="text-align:center;padding:40px;color:var(--text-muted);"><div style="font-size:3rem;margin-bottom:12px;">👨‍🎓</div><div style="font-weight:700;">No students yet</div><div style="font-size:0.85rem;margin-top:6px;">ຍັງບໍ່ມີນັກຮຽນ<br>Add your first student above!</div></div>`;
+    return;
+  }
+  list.innerHTML = students.map((s,i)=>`
+    <div class="student-card" onclick="viewStudent(${i})">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+        <div>
+          <div class="student-name">${s.name}</div>
+          <div class="student-meta">Age ${s.age} · Level ${s.level} · ${s.sessions||0} sessions</div>
+          <div class="badge-row">
+            <span class="badge badge-blue">Level ${s.level}</span>
+            ${s.sessions>5?'<span class="badge badge-gold">⭐ Active</span>':''}
+            ${s.sessions>10?'<span class="badge badge-green">🎯 Progressing</span>':''}
+          </div>
+        </div>
+        <span style="color:var(--text-muted);font-size:1.2rem;">›</span>
+      </div>
+      <div class="student-progress-bar"><div class="student-progress-fill" style="width:${Math.min((s.sessions||0)*8,100)}%"></div></div>
+    </div>`).join('');
+}
+
+function openAddStudent(){
+  document.getElementById('addStudentModal').classList.add('show');
+}
+
+function closeModal(id){
+  document.getElementById(id).classList.remove('show');
+}
+
+function saveNewStudent(){
+  const name=document.getElementById('newStudentName').value.trim();
+  if(!name){alert('Please enter a name');return;}
+  students.push({
+    name,age:document.getElementById('newStudentAge').value,
+    level:document.getElementById('newStudentLevel').value,
+    notes:document.getElementById('newStudentNotes').value,
+    sessions:0,logs:[],created:new Date().toLocaleDateString()
+  });
+  localStorage.setItem('laosStudents',JSON.stringify(students));
+  closeModal('addStudentModal');
+  renderStudentList();
+  document.getElementById('newStudentName').value='';
+  document.getElementById('newStudentAge').value='';
+  document.getElementById('newStudentNotes').value='';
+}
+
+function viewStudent(i){
+  currentStudentIndex=i;
+  const s=students[i];
+  const content=document.getElementById('studentList');
+  content.innerHTML=`
+    <button onclick="renderStudentList()" style="background:#EEF4FF;border:none;border-radius:10px;padding:8px 16px;color:var(--primary);font-family:Nunito,sans-serif;font-weight:700;cursor:pointer;margin-bottom:16px;">‹ All Students</button>
+    <div class="lesson-card">
+      <div style="font-size:1.4rem;font-weight:900;margin-bottom:4px;">${s.name}</div>
+      <div style="color:var(--text-muted);font-size:0.85rem;">Age ${s.age} · Level ${s.level} · Started ${s.created}</div>
+      <div class="badge-row" style="margin-top:10px;">
+        <span class="badge badge-blue">Level ${s.level}</span>
+        <span class="badge badge-gold">${s.sessions||0} Sessions</span>
+      </div>
+      ${s.notes?`<div style="margin-top:12px;padding:10px;background:var(--bg);border-radius:8px;font-size:0.85rem;color:var(--text-muted);">${s.notes}</div>`:''}
+    </div>
+    <button onclick="logStudentIndex=${i};document.getElementById('logSessionModal').classList.add('show')" style="width:100%;padding:14px;background:linear-gradient(135deg,var(--green),#27ae60);color:white;border:none;border-radius:12px;font-family:Nunito,sans-serif;font-size:1rem;font-weight:700;cursor:pointer;margin-bottom:16px;">+ Log New Session</button>
+    <div class="lesson-section-title" style="padding:0;"><span class="dot" style="background:var(--purple);"></span> Session History</div>
+    ${(s.logs&&s.logs.length)?s.logs.slice().reverse().map(log=>`
+      <div class="log-entry">
+        <div class="log-date">${log.date} · ${log.performance}</div>
+        <div class="log-text"><strong>${log.topic}</strong>${log.notes?` — ${log.notes}`:''}</div>
+      </div>`).join(''):'<div style="color:var(--text-muted);font-size:0.85rem;padding:12px 0;">No sessions logged yet.</div>'}
+  `;
+}
+
+function saveSession(){
+  const topic=document.getElementById('logTopic').value;
+  if(!topic){alert('Please enter a topic');return;}
+  const idx=logStudentIndex!==null?logStudentIndex:currentStudentIndex;
+  if(!students[idx].logs) students[idx].logs=[];
+  students[idx].logs.push({
+    date:new Date().toLocaleDateString(),
+    topic,
+    performance:document.getElementById('logPerformance').value,
+    notes:document.getElementById('logNotes').value
+  });
+  students[idx].sessions=(students[idx].sessions||0)+1;
+  localStorage.setItem('laosStudents',JSON.stringify(students));
+  closeModal('logSessionModal');
+  document.getElementById('logTopic').value='';
+  document.getElementById('logNotes').value='';
+  viewStudent(idx);
+}
+</script>
+
+
+</body></html>
